@@ -1,0 +1,53 @@
+{
+  "status": "PASSED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_analyzer.py",
+    "tests/test_spec_generator.py",
+    "tests/test_python_converter.py",
+    "tests/test_code_reviewer.py"
+  ],
+  "return_code": 0,
+  "stdout": ".................                                                        [100%]\n17 passed in 0.34s\n",
+  "stderr": "",
+  "test_cases": [
+    {
+      "name": "valid_customer_lookup",
+      "purpose": "Verify keyed customer inquiry returns a model.",
+      "expected": "CustomerRecord is returned",
+      "source_evidence": [
+        "CIINQ READ line 236"
+      ]
+    },
+    {
+      "name": "customer_not_found",
+      "purpose": "Verify READ INVALID KEY maps to status 23.",
+      "expected": "CustomerNotFoundError.file_status == '23'",
+      "source_evidence": [
+        "CIINQ INVALID KEY line 238"
+      ]
+    },
+    {
+      "name": "open_read_close_lifecycle",
+      "purpose": "Verify read-only repository lifecycle.",
+      "expected": "OPEN, READ, and CLOSE execute; no mutation operation",
+      "source_evidence": [
+        "CIINQ lines 148, 236, 343"
+      ]
+    },
+    {
+      "name": "pic_and_numeric_precision",
+      "purpose": "Verify COBOL aliases and Decimal fields are retained.",
+      "expected": "PIC metadata is present and signed V99 fields use Decimal",
+      "source_evidence": [
+        "CPCI01 PIC clauses"
+      ]
+    }
+  ],
+  "cobol_runtime_available": false,
+  "differential_validation": "UNAVAILABLE",
+  "differential_note": "No COBOL compiler/runtime detected; no equivalence claim is made."
+}

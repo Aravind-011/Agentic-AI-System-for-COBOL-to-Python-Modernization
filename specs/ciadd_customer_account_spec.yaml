@@ -1,0 +1,1476 @@
+schema_version: '1.0'
+agent:
+  name: customer-account-spec-generator
+  objective: Generate a fact-grounded modernization specification.
+program:
+  source_file: CIADD.cobol.txt
+  program_id: CIADD
+  source_lines: 469
+  divisions_found:
+  - IDENTIFICATION DIVISION
+  - ENVIRONMENT DIVISION
+  - DATA DIVISION
+  - PROCEDURE DIVISION
+  divisions_missing: []
+  read_only: false
+  read_only_evidence: []
+inputs_and_outputs:
+  input_fields:
+  - SCR-ADDR1-CITY
+  - SCR-ADDR1-LINE1
+  - SCR-ADDR1-LINE2
+  - SCR-ADDR1-STATE
+  - SCR-ADDR1-ZIP
+  - SCR-ANNUAL-INCOME
+  - SCR-DATE-OF-BIRTH
+  - SCR-EMAIL-ADDRESS
+  - SCR-EMPLOYMENT-STATUS
+  - SCR-FIRST-NAME
+  - SCR-LAST-NAME
+  - SCR-MIDDLE-INITIAL
+  - SCR-NUMBER-DEPENDENTS
+  - SCR-PHONE-NUMBER
+  - SCR-PREFERRED-CONTACT
+  - SCR-TAX-ID
+  - WS-CURRENT-DATE
+  - WS-LOG-TIMESTAMP
+  output_fields: []
+  evidence: Copied from deterministic analyzer JSON; field semantics are not inferred.
+data_structures:
+- source_file: CIADD.cobol.txt
+  name: CUSTOMER-FILE-RECORD
+  level: 1
+  parent: null
+  pic_clause: X(434)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 40
+- source_file: CIADD.cobol.txt
+  name: WS-PROGRAM-SWITCHES
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 43
+- source_file: CIADD.cobol.txt
+  name: WS-CUSTMAST-STATUS
+  level: 5
+  parent: WS-PROGRAM-SWITCHES
+  pic_clause: X(02)
+  conditions:
+  - CUSTMAST-OK
+  - CUSTMAST-EOF
+  - CUSTMAST-DUP-KEY
+  condition_line_numbers:
+    CUSTMAST-DUP-KEY: 47
+    CUSTMAST-EOF: 46
+    CUSTMAST-OK: 45
+  source_line: 44
+- source_file: CIADD.cobol.txt
+  name: WS-VALIDATION-FLAG
+  level: 5
+  parent: WS-PROGRAM-SWITCHES
+  pic_clause: X(01)
+  conditions:
+  - VALIDATION-PASSED
+  - VALIDATION-FAILED
+  condition_line_numbers:
+    VALIDATION-FAILED: 50
+    VALIDATION-PASSED: 49
+  source_line: 48
+- source_file: CIADD.cobol.txt
+  name: WS-DATE-VALID-FLAG
+  level: 5
+  parent: WS-PROGRAM-SWITCHES
+  pic_clause: X(01)
+  conditions:
+  - DATE-VALID
+  - DATE-INVALID
+  condition_line_numbers:
+    DATE-INVALID: 53
+    DATE-VALID: 52
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  name: WS-SCREEN-INPUT
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 55
+- source_file: CIADD.cobol.txt
+  name: SCR-LAST-NAME
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(25)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 56
+- source_file: CIADD.cobol.txt
+  name: SCR-FIRST-NAME
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(25)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 57
+- source_file: CIADD.cobol.txt
+  name: SCR-MIDDLE-INITIAL
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(01)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 58
+- source_file: CIADD.cobol.txt
+  name: SCR-DATE-OF-BIRTH
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 59
+- source_file: CIADD.cobol.txt
+  name: SCR-TAX-ID
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(12)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 60
+- source_file: CIADD.cobol.txt
+  name: SCR-PHONE-NUMBER
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(15)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 61
+- source_file: CIADD.cobol.txt
+  name: SCR-EMAIL-ADDRESS
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 62
+- source_file: CIADD.cobol.txt
+  name: SCR-EMPLOYMENT-STATUS
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(20)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  name: SCR-ANNUAL-INCOME
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: 9(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 64
+- source_file: CIADD.cobol.txt
+  name: SCR-NUMBER-DEPENDENTS
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: 9(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 65
+- source_file: CIADD.cobol.txt
+  name: SCR-PREFERRED-CONTACT
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(10)
+  conditions:
+  - CONTACT-EMAIL
+  - CONTACT-PHONE
+  - CONTACT-MAIL
+  condition_line_numbers:
+    CONTACT-EMAIL: 67
+    CONTACT-MAIL: 69
+    CONTACT-PHONE: 68
+  source_line: 66
+- source_file: CIADD.cobol.txt
+  name: SCR-ADDR1-LINE1
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 70
+- source_file: CIADD.cobol.txt
+  name: SCR-ADDR1-LINE2
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 71
+- source_file: CIADD.cobol.txt
+  name: SCR-ADDR1-CITY
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(30)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 72
+- source_file: CIADD.cobol.txt
+  name: SCR-ADDR1-STATE
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 73
+- source_file: CIADD.cobol.txt
+  name: SCR-ADDR1-ZIP
+  level: 5
+  parent: WS-SCREEN-INPUT
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 74
+- source_file: CIADD.cobol.txt
+  name: WS-CALCULATION-FIELDS
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 76
+- source_file: CIADD.cobol.txt
+  name: WS-AI-WELLBEING-SCORE
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  name: WS-NEW-CUSTOMER-ID
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 78
+- source_file: CIADD.cobol.txt
+  name: WS-LAST-CUSTOMER-ID
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 79
+- source_file: CIADD.cobol.txt
+  name: WS-ERROR-MESSAGE
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: X(75)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 80
+- source_file: CIADD.cobol.txt
+  name: WS-CURRENT-DATE
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(08)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 81
+- source_file: CIADD.cobol.txt
+  name: WS-DATE-DOB-NUMERIC
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(08)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  name: WS-DATE-DOB-YYYMMDD
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 83
+- source_file: CIADD.cobol.txt
+  name: WS-DOB-YEAR
+  level: 10
+  parent: WS-DATE-DOB-YYYMMDD
+  pic_clause: 9(04)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 84
+- source_file: CIADD.cobol.txt
+  name: WS-DOB-MONTH
+  level: 10
+  parent: WS-DATE-DOB-YYYMMDD
+  pic_clause: 9(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 85
+- source_file: CIADD.cobol.txt
+  name: WS-DOB-DAY
+  level: 10
+  parent: WS-DATE-DOB-YYYMMDD
+  pic_clause: 9(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 86
+- source_file: CIADD.cobol.txt
+  name: WS-AGE
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 87
+- source_file: CIADD.cobol.txt
+  name: WS-VALID-STATE-CODE
+  level: 5
+  parent: WS-CALCULATION-FIELDS
+  pic_clause: X(01)
+  conditions:
+  - IS-VALID-STATE
+  - NOT-VALID-STATE
+  condition_line_numbers:
+    IS-VALID-STATE: 89
+    NOT-VALID-STATE: 90
+  source_line: 88
+- source_file: CIADD.cobol.txt
+  name: WS-AI-CONTEXT-PAYLOAD
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 92
+- source_file: CIADD.cobol.txt
+  name: WS-CONTEXT-PROMPT
+  level: 5
+  parent: WS-AI-CONTEXT-PAYLOAD
+  pic_clause: X(200)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 93
+- source_file: CIADD.cobol.txt
+  name: WS-CONTEXT-DATA-BLOB
+  level: 5
+  parent: WS-AI-CONTEXT-PAYLOAD
+  pic_clause: X(4000)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 94
+- source_file: CIADD.cobol.txt
+  name: WS-AI-RESPONSE-PAYLOAD
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 95
+- source_file: CIADD.cobol.txt
+  name: LS-AI-INSIGHT
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: X(100)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 96
+- source_file: CIADD.cobol.txt
+  name: LS-AI-CONFIDENCE
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 97
+- source_file: CIADD.cobol.txt
+  name: LS-AI-RECOMMENDATION
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: X(200)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 98
+- source_file: CIADD.cobol.txt
+  name: LS-AI-WELLBEING-METRIC
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 99
+- source_file: CIADD.cobol.txt
+  name: LS-AI-FRAUD-ALERT
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: X(01)
+  conditions:
+  - AI-FRAUD-DETECTED
+  - AI-NO-FRAUD
+  condition_line_numbers:
+    AI-FRAUD-DETECTED: 101
+    AI-NO-FRAUD: 102
+  source_line: 100
+- source_file: CIADD.cobol.txt
+  name: LS-AI-PERSONALIZATION
+  level: 5
+  parent: WS-AI-RESPONSE-PAYLOAD
+  pic_clause: X(100)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 103
+- source_file: CIADD.cobol.txt
+  name: WS-LOG-ENTRY-DATA
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 105
+- source_file: CIADD.cobol.txt
+  name: WS-LOG-TIMESTAMP
+  level: 5
+  parent: WS-LOG-ENTRY-DATA
+  pic_clause: X(20)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 106
+- source_file: CIADD.cobol.txt
+  name: WS-LOG-LEVEL
+  level: 5
+  parent: WS-LOG-ENTRY-DATA
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 107
+- source_file: CIADD.cobol.txt
+  name: WS-LOG-MESSAGE
+  level: 5
+  parent: WS-LOG-ENTRY-DATA
+  pic_clause: X(150)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 108
+- source_file: CPCI01.cobol.txt
+  name: CUSTOMER-MASTER-RECORD
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 10
+- source_file: CPCI01.cobol.txt
+  name: CM-CUSTOMER-ID
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: 9(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 11
+- source_file: CPCI01.cobol.txt
+  name: CM-PERSONAL-DETAILS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 12
+- source_file: CPCI01.cobol.txt
+  name: CM-LAST-NAME
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(25)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 13
+- source_file: CPCI01.cobol.txt
+  name: CM-FIRST-NAME
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(25)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 14
+- source_file: CPCI01.cobol.txt
+  name: CM-MIDDLE-INITIAL
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 15
+- source_file: CPCI01.cobol.txt
+  name: CM-DATE-OF-BIRTH
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 16
+- source_file: CPCI01.cobol.txt
+  name: CM-GENDER
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-MALE
+  - IS-FEMALE
+  - IS-OTHER-GENDER
+  - IS-UNSPECIFIED
+  condition_line_numbers:
+    IS-FEMALE: 19
+    IS-MALE: 18
+    IS-OTHER-GENDER: 20
+    IS-UNSPECIFIED: 21
+  source_line: 17
+- source_file: CPCI01.cobol.txt
+  name: CM-MARITAL-STATUS
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-SINGLE
+  - IS-MARRIED
+  - IS-DIVORCED
+  - IS-WIDOWED
+  - IS-PARTNERED
+  condition_line_numbers:
+    IS-DIVORCED: 25
+    IS-MARRIED: 24
+    IS-PARTNERED: 27
+    IS-SINGLE: 23
+    IS-WIDOWED: 26
+  source_line: 22
+- source_file: CPCI01.cobol.txt
+  name: CM-NATIONALITY
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 28
+- source_file: CPCI01.cobol.txt
+  name: CM-LANG-PREFERENCE
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 29
+- source_file: CPCI01.cobol.txt
+  name: CM-TAX-ID
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(12)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 30
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDRESS-MAILING
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 31
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-LINE1
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 32
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-LINE2
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 33
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-CITY
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(30)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 34
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-STATE
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 35
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-ZIP
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 36
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR1-COUNTRY
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 37
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDRESS-PHYSICAL
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 38
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-LINE1
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 39
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-LINE2
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 40
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-CITY
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(30)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 41
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-STATE
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 42
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-ZIP
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 43
+- source_file: CPCI01.cobol.txt
+  name: CM-ADDR2-COUNTRY
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 44
+- source_file: CPCI01.cobol.txt
+  name: CM-CONTACT-INFO
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 45
+- source_file: CPCI01.cobol.txt
+  name: CM-PHONE-HOME
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 46
+- source_file: CPCI01.cobol.txt
+  name: CM-PHONE-MOBILE
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 47
+- source_file: CPCI01.cobol.txt
+  name: CM-PHONE-WORK
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 48
+- source_file: CPCI01.cobol.txt
+  name: CM-EMAIL-ADDRESS
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 49
+- source_file: CPCI01.cobol.txt
+  name: CM-EMAIL-SECONDARY
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 50
+- source_file: CPCI01.cobol.txt
+  name: CM-PREF-COMM-METHOD
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(01)
+  conditions:
+  - PREFERS-PHONE
+  - PREFERS-EMAIL
+  - PREFERS-SMS
+  - PREFERS-MAIL
+  condition_line_numbers:
+    PREFERS-EMAIL: 53
+    PREFERS-MAIL: 55
+    PREFERS-PHONE: 52
+    PREFERS-SMS: 54
+  source_line: 51
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYMENT-DETAILS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 56
+- source_file: CPCI01.cobol.txt
+  name: CM-OCCUPATION
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 57
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYER-NAME
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 58
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYER-ADDR-LINE1
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(40)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 59
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYER-ADDR-CITY
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(30)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 60
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYER-ADDR-STATE
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 61
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYER-ADDR-ZIP
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 62
+- source_file: CPCI01.cobol.txt
+  name: CM-EMPLOYMENT-STATUS
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-EMPLOYED-FULL
+  - IS-EMPLOYED-PART
+  - IS-RETIRED
+  - IS-STUDENT
+  - IS-UNEMPLOYED
+  condition_line_numbers:
+    IS-EMPLOYED-FULL: 64
+    IS-EMPLOYED-PART: 65
+    IS-RETIRED: 66
+    IS-STUDENT: 67
+    IS-UNEMPLOYED: 68
+  source_line: 63
+- source_file: CPCI01.cobol.txt
+  name: CM-FINANCIAL-PROFILE
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 69
+- source_file: CPCI01.cobol.txt
+  name: CM-ANNUAL-INCOME
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: 9(12)V99
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 70
+- source_file: CPCI01.cobol.txt
+  name: CM-NET-WORTH
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: S9(15)V99
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 71
+- source_file: CPCI01.cobol.txt
+  name: CM-PRIMARY-ACCOUNT-ID
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: 9(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 72
+- source_file: CPCI01.cobol.txt
+  name: CM-TOTAL-BALANCES
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: S9(15)V99
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 73
+- source_file: CPCI01.cobol.txt
+  name: CM-LAST-TRANS-DATE
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 74
+- source_file: CPCI01.cobol.txt
+  name: CM-BANK-RELATIONSHIP
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 75
+- source_file: CPCI01.cobol.txt
+  name: CM-OPEN-DATE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 76
+- source_file: CPCI01.cobol.txt
+  name: CM-CUSTOMER-TYPE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(01)
+  conditions:
+  - IS-RETAIL
+  - IS-COMMERCIAL
+  - IS-WEALTH
+  - IS-STUDENT-BANKER
+  condition_line_numbers:
+    IS-COMMERCIAL: 79
+    IS-RETAIL: 78
+    IS-STUDENT-BANKER: 81
+    IS-WEALTH: 80
+  source_line: 77
+- source_file: CPCI01.cobol.txt
+  name: CM-STATUS
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(01)
+  conditions:
+  - IS-ACTIVE
+  - IS-DORMANT
+  - IS-CLOSED
+  - IS-SUSPENDED
+  condition_line_numbers:
+    IS-ACTIVE: 83
+    IS-CLOSED: 85
+    IS-DORMANT: 84
+    IS-SUSPENDED: 86
+  source_line: 82
+- source_file: CPCI01.cobol.txt
+  name: CM-RM-ID
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(08)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 87
+- source_file: CPCI01.cobol.txt
+  name: CM-OPEN-BRANCH-ID
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(05)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 88
+- source_file: CPCI01.cobol.txt
+  name: CM-PRODUCT-COUNT
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 89
+- source_file: CPCI01.cobol.txt
+  name: CM-LAST-ACTIVITY-DATE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 90
+- source_file: CPCI01.cobol.txt
+  name: CM-LOYALTY-POINTS
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(09)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 91
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-INSIGHTS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 92
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-RISK-SCORE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 93
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-SERVICE-PREDICTOR
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-HIGH-ASSISTANCE
+  - AI-STANDARD-ASSISTANCE
+  - AI-LOW-ASSISTANCE
+  condition_line_numbers:
+    AI-HIGH-ASSISTANCE: 95
+    AI-LOW-ASSISTANCE: 97
+    AI-STANDARD-ASSISTANCE: 96
+  source_line: 94
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-PREF-PRODUCTS
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(100)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 98
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-COMM-CHANNEL-SCORE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(02)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 99
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-SENTIMENT-LAST-INT
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-SENTIMENT-POSITIVE
+  - AI-SENTIMENT-NEUTRAL
+  - AI-SENTIMENT-NEGATIVE
+  condition_line_numbers:
+    AI-SENTIMENT-NEGATIVE: 103
+    AI-SENTIMENT-NEUTRAL: 102
+    AI-SENTIMENT-POSITIVE: 101
+  source_line: 100
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-LIFECYCLE-STAGE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-STAGE-ENGAGEMENT
+  - AI-STAGE-GROWTH
+  - AI-STAGE-MATURITY
+  - AI-STAGE-TRANSITION
+  condition_line_numbers:
+    AI-STAGE-ENGAGEMENT: 105
+    AI-STAGE-GROWTH: 106
+    AI-STAGE-MATURITY: 107
+    AI-STAGE-TRANSITION: 108
+  source_line: 104
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-CHURN-PROBABILITY
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 109
+- source_file: CPCI01.cobol.txt
+  name: CM-AI-NEXT-BEST-ACTION
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(50)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 110
+- source_file: CPCI01.cobol.txt
+  name: CM-AUDIT-INFO
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 111
+- source_file: CPCI01.cobol.txt
+  name: CM-CREATED-DATE
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 112
+- source_file: CPCI01.cobol.txt
+  name: CM-CREATED-BY-USER
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 113
+- source_file: CPCI01.cobol.txt
+  name: CM-LAST-UPDATED-DATE
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 114
+- source_file: CPCI01.cobol.txt
+  name: CM-LAST-UPDATED-BY-USER
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 115
+- source_file: CPCI01.cobol.txt
+  name: CM-RECORD-VERSION
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: 9(03)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 116
+- source_file: CPCI01.cobol.txt
+  name: CM-FILLER
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: X(100)
+  conditions: []
+  condition_line_numbers: {}
+  source_line: 117
+copybook_dependencies:
+- name: CPCI01
+  referenced_by: CIADD.cobol.txt
+  evidence: Analyzer copybooks list for CIADD.cobol.txt
+file_operations:
+- source_file: CIADD.cobol.txt
+  operation: OPEN
+  statement: OPEN I-O CUSTOMER-MASTER-FILE.
+  source_line: 135
+  source_text: OPEN I-O CUSTOMER-MASTER-FILE.
+  evidence_status: analyzer_detected
+- source_file: CIADD.cobol.txt
+  operation: READ
+  statement: READ CUSTOMER-MASTER-FILE PREVIOUS
+  source_line: 328
+  source_text: READ CUSTOMER-MASTER-FILE PREVIOUS
+  evidence_status: analyzer_detected
+- source_file: CIADD.cobol.txt
+  operation: WRITE
+  statement: WRITE CUSTOMER-FILE-RECORD FROM WS-CUSTOMER-MASTER
+  source_line: 412
+  source_text: WRITE CUSTOMER-FILE-RECORD FROM WS-CUSTOMER-MASTER
+  evidence_status: analyzer_detected
+- source_file: CIADD.cobol.txt
+  operation: CLOSE
+  statement: CLOSE CUSTOMER-MASTER-FILE.
+  source_line: 464
+  source_text: CLOSE CUSTOMER-MASTER-FILE.
+  evidence_status: analyzer_detected
+conditions_and_error_handling:
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: READ INVALID KEY branch
+  status: verified_by_analyzer
+  evidence: Analyzer error_handling output
+  source_line: 238
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: file status tracking
+  status: verified_by_analyzer
+  evidence: Analyzer error_handling output
+  source_line: 25
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: not-found/open-error conditional handling
+  status: verified_by_analyzer
+  evidence: Analyzer error_handling output
+  source_line: 241
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CUSTMAST-OK
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-CUSTMAST-STATUS in analyzer JSON
+  source_line: 45
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CUSTMAST-EOF
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-CUSTMAST-STATUS in analyzer JSON
+  source_line: 46
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CUSTMAST-DUP-KEY
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-CUSTMAST-STATUS in analyzer JSON
+  source_line: 47
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: VALIDATION-PASSED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-VALIDATION-FLAG in analyzer JSON
+  source_line: 49
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: VALIDATION-FAILED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-VALIDATION-FLAG in analyzer JSON
+  source_line: 50
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: DATE-VALID
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-DATE-VALID-FLAG in analyzer JSON
+  source_line: 52
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: DATE-INVALID
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-DATE-VALID-FLAG in analyzer JSON
+  source_line: 53
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CONTACT-EMAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to SCR-PREFERRED-CONTACT in analyzer JSON
+  source_line: 67
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CONTACT-PHONE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to SCR-PREFERRED-CONTACT in analyzer JSON
+  source_line: 68
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: CONTACT-MAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to SCR-PREFERRED-CONTACT in analyzer JSON
+  source_line: 69
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-VALID-STATE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-VALID-STATE-CODE in analyzer JSON
+  source_line: 89
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: NOT-VALID-STATE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to WS-VALID-STATE-CODE in analyzer JSON
+  source_line: 90
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-FRAUD-DETECTED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to LS-AI-FRAUD-ALERT in analyzer JSON
+  source_line: 101
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-NO-FRAUD
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to LS-AI-FRAUD-ALERT in analyzer JSON
+  source_line: 102
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-MALE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 18
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-FEMALE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 19
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-OTHER-GENDER
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 20
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-UNSPECIFIED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 21
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-SINGLE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 23
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-MARRIED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 24
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-DIVORCED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 25
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-WIDOWED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 26
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-PARTNERED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 27
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: PREFERS-PHONE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 52
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: PREFERS-EMAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 53
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: PREFERS-SMS
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 54
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: PREFERS-MAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 55
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-EMPLOYED-FULL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 64
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-EMPLOYED-PART
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 65
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-RETIRED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 66
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-STUDENT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 67
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-UNEMPLOYED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 68
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-RETAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 78
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-COMMERCIAL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 79
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-WEALTH
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 80
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-STUDENT-BANKER
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 81
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-ACTIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 83
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-DORMANT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 84
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-CLOSED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 85
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: IS-SUSPENDED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 86
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-HIGH-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 95
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-STANDARD-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 96
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-LOW-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 97
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-POSITIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 101
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-NEUTRAL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 102
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-NEGATIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 103
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-STAGE-ENGAGEMENT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 105
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-STAGE-GROWTH
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 106
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-STAGE-MATURITY
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 107
+- source_file: CPCI01.cobol.txt
+  condition_or_pattern: AI-STAGE-TRANSITION
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 108
+business_rules:
+- rule_id: BR-001
+  statement: The analyzer found the expected COBOL divisions in CIADD.
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: divisions_found'
+  source_lines: []
+  requires_clarification: false
+- rule_id: BR-002
+  statement: CIADD references the CPCI01 copybook(s).
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: copybooks'
+  source_lines: []
+  requires_clarification: false
+- rule_id: BR-003
+  statement: CIADD contains verified mutable file behavior.
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: file_operations'
+  source_lines:
+  - 412
+  requires_clarification: false
+- rule_id: BR-004
+  statement: The complete validation and conditional business-rule semantics are not
+    fully represented in the analyzer JSON.
+  classification: unknown
+  evidence:
+  - 'CIADD.cobol.txt: analyzer output does not preserve full condition expressions'
+  source_lines: []
+  requires_clarification: true
+- rule_id: BR-005
+  statement: External integrations and any behavior behind unsupported constructs
+    require clarification before conversion.
+  classification: unknown
+  evidence:
+  - 'CIADD.cobol.txt: unsupported_constructs=[''CALL'']'
+  source_lines: []
+  requires_clarification: true
+python_conversion_requirements:
+  target_language: Python 3.11+
+  preserve_cobol_field_names: true
+  preserve_pic_clauses_as_metadata: true
+  preserve_numeric_precision: true
+  preserve_read_only_behavior: false
+  unsupported_constructs:
+  - CALL
+  requirements:
+  - Preserve field names, PIC metadata, numeric precision, and detected control-flow
+    facts.
+  - Do not implement behavior that is not verified by source evidence.
+  - Resolve open questions before implementing the Python converter.
+testing_requirements:
+  requirements:
+  - Validate generated Python against this specification.
+  - Test every verified condition and file-error path.
+  required_clarifications:
+  - Obtain exact condition expressions and expected values from the COBOL source before
+    equivalence testing.
+open_questions:
+- Should CIINQ be treated as strictly read-only? The source comments say so, but this
+  is not modeled as a structured analyzer fact.
+- What are the exact expected values and behavior for customer-ID validation and exit
+  handling?
+- Which DISPLAY lines are externally observable outputs versus menu text?
+metadata:
+  generation_mode: deterministic_offline
+  fact_sources:
+  - CIADD.cobol.txt
+  - CPCI01.cobol.txt
+  hallucination_policy: Only analyzer JSON facts are asserted; missing semantics are
+    marked unknown or require clarification.
+  source_traceability: Fields and operations retain source file and 1-based source
+    line evidence.

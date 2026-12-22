@@ -1,0 +1,718 @@
+{
+  "copybooks": [],
+  "divisions_found": [],
+  "divisions_missing": [
+    "IDENTIFICATION DIVISION",
+    "ENVIRONMENT DIVISION",
+    "DATA DIVISION",
+    "PROCEDURE DIVISION"
+  ],
+  "error_handling": [],
+  "fields": [
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 10,
+      "name": "CUSTOMER-MASTER-RECORD",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 11,
+      "name": "CM-CUSTOMER-ID",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": "9(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 12,
+      "name": "CM-PERSONAL-DETAILS",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 13,
+      "name": "CM-LAST-NAME",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(25)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 14,
+      "name": "CM-FIRST-NAME",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(25)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 15,
+      "name": "CM-MIDDLE-INITIAL",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 16,
+      "name": "CM-DATE-OF-BIRTH",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "IS-MALE",
+        "IS-FEMALE",
+        "IS-OTHER-GENDER",
+        "IS-UNSPECIFIED"
+      ],
+      "level": 10,
+      "line_number": 17,
+      "name": "CM-GENDER",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "IS-SINGLE",
+        "IS-MARRIED",
+        "IS-DIVORCED",
+        "IS-WIDOWED",
+        "IS-PARTNERED"
+      ],
+      "level": 10,
+      "line_number": 22,
+      "name": "CM-MARITAL-STATUS",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 28,
+      "name": "CM-NATIONALITY",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 29,
+      "name": "CM-LANG-PREFERENCE",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 30,
+      "name": "CM-TAX-ID",
+      "parent": "CM-PERSONAL-DETAILS",
+      "picture": "X(12)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 31,
+      "name": "CM-ADDRESS-MAILING",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 32,
+      "name": "CM-ADDR1-LINE1",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 33,
+      "name": "CM-ADDR1-LINE2",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 34,
+      "name": "CM-ADDR1-CITY",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(30)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 35,
+      "name": "CM-ADDR1-STATE",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 36,
+      "name": "CM-ADDR1-ZIP",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 37,
+      "name": "CM-ADDR1-COUNTRY",
+      "parent": "CM-ADDRESS-MAILING",
+      "picture": "X(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 38,
+      "name": "CM-ADDRESS-PHYSICAL",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 39,
+      "name": "CM-ADDR2-LINE1",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 40,
+      "name": "CM-ADDR2-LINE2",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 41,
+      "name": "CM-ADDR2-CITY",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(30)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 42,
+      "name": "CM-ADDR2-STATE",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 43,
+      "name": "CM-ADDR2-ZIP",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 44,
+      "name": "CM-ADDR2-COUNTRY",
+      "parent": "CM-ADDRESS-PHYSICAL",
+      "picture": "X(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 45,
+      "name": "CM-CONTACT-INFO",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 46,
+      "name": "CM-PHONE-HOME",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(15)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 47,
+      "name": "CM-PHONE-MOBILE",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(15)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 48,
+      "name": "CM-PHONE-WORK",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(15)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 49,
+      "name": "CM-EMAIL-ADDRESS",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 50,
+      "name": "CM-EMAIL-SECONDARY",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "PREFERS-PHONE",
+        "PREFERS-EMAIL",
+        "PREFERS-SMS",
+        "PREFERS-MAIL"
+      ],
+      "level": 10,
+      "line_number": 51,
+      "name": "CM-PREF-COMM-METHOD",
+      "parent": "CM-CONTACT-INFO",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 56,
+      "name": "CM-EMPLOYMENT-DETAILS",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 57,
+      "name": "CM-OCCUPATION",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 58,
+      "name": "CM-EMPLOYER-NAME",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 59,
+      "name": "CM-EMPLOYER-ADDR-LINE1",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 60,
+      "name": "CM-EMPLOYER-ADDR-CITY",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(30)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 61,
+      "name": "CM-EMPLOYER-ADDR-STATE",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 62,
+      "name": "CM-EMPLOYER-ADDR-ZIP",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "IS-EMPLOYED-FULL",
+        "IS-EMPLOYED-PART",
+        "IS-RETIRED",
+        "IS-STUDENT",
+        "IS-UNEMPLOYED"
+      ],
+      "level": 10,
+      "line_number": 63,
+      "name": "CM-EMPLOYMENT-STATUS",
+      "parent": "CM-EMPLOYMENT-DETAILS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 69,
+      "name": "CM-FINANCIAL-PROFILE",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 70,
+      "name": "CM-ANNUAL-INCOME",
+      "parent": "CM-FINANCIAL-PROFILE",
+      "picture": "9(12)V99"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 71,
+      "name": "CM-NET-WORTH",
+      "parent": "CM-FINANCIAL-PROFILE",
+      "picture": "S9(15)V99"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 72,
+      "name": "CM-PRIMARY-ACCOUNT-ID",
+      "parent": "CM-FINANCIAL-PROFILE",
+      "picture": "9(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 73,
+      "name": "CM-TOTAL-BALANCES",
+      "parent": "CM-FINANCIAL-PROFILE",
+      "picture": "S9(15)V99"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 74,
+      "name": "CM-LAST-TRANS-DATE",
+      "parent": "CM-FINANCIAL-PROFILE",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 75,
+      "name": "CM-BANK-RELATIONSHIP",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 76,
+      "name": "CM-OPEN-DATE",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "IS-RETAIL",
+        "IS-COMMERCIAL",
+        "IS-WEALTH",
+        "IS-STUDENT-BANKER"
+      ],
+      "level": 10,
+      "line_number": 77,
+      "name": "CM-CUSTOMER-TYPE",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "IS-ACTIVE",
+        "IS-DORMANT",
+        "IS-CLOSED",
+        "IS-SUSPENDED"
+      ],
+      "level": 10,
+      "line_number": 82,
+      "name": "CM-STATUS",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 87,
+      "name": "CM-RM-ID",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "9(08)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 88,
+      "name": "CM-OPEN-BRANCH-ID",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "9(05)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 89,
+      "name": "CM-PRODUCT-COUNT",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 90,
+      "name": "CM-LAST-ACTIVITY-DATE",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 91,
+      "name": "CM-LOYALTY-POINTS",
+      "parent": "CM-BANK-RELATIONSHIP",
+      "picture": "9(09)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 92,
+      "name": "CM-AI-INSIGHTS",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 93,
+      "name": "CM-AI-RISK-SCORE",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "AI-HIGH-ASSISTANCE",
+        "AI-STANDARD-ASSISTANCE",
+        "AI-LOW-ASSISTANCE"
+      ],
+      "level": 10,
+      "line_number": 94,
+      "name": "CM-AI-SERVICE-PREDICTOR",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 98,
+      "name": "CM-AI-PREF-PRODUCTS",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "X(100)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 99,
+      "name": "CM-AI-COMM-CHANNEL-SCORE",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "9(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "AI-SENTIMENT-POSITIVE",
+        "AI-SENTIMENT-NEUTRAL",
+        "AI-SENTIMENT-NEGATIVE"
+      ],
+      "level": 10,
+      "line_number": 100,
+      "name": "CM-AI-SENTIMENT-LAST-INT",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [
+        "AI-STAGE-ENGAGEMENT",
+        "AI-STAGE-GROWTH",
+        "AI-STAGE-MATURITY",
+        "AI-STAGE-TRANSITION"
+      ],
+      "level": 10,
+      "line_number": 104,
+      "name": "CM-AI-LIFECYCLE-STAGE",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 109,
+      "name": "CM-AI-CHURN-PROBABILITY",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 110,
+      "name": "CM-AI-NEXT-BEST-ACTION",
+      "parent": "CM-AI-INSIGHTS",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 111,
+      "name": "CM-AUDIT-INFO",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 112,
+      "name": "CM-CREATED-DATE",
+      "parent": "CM-AUDIT-INFO",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 113,
+      "name": "CM-CREATED-BY-USER",
+      "parent": "CM-AUDIT-INFO",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 114,
+      "name": "CM-LAST-UPDATED-DATE",
+      "parent": "CM-AUDIT-INFO",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 115,
+      "name": "CM-LAST-UPDATED-BY-USER",
+      "parent": "CM-AUDIT-INFO",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 116,
+      "name": "CM-RECORD-VERSION",
+      "parent": "CM-AUDIT-INFO",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 117,
+      "name": "CM-FILLER",
+      "parent": "CUSTOMER-MASTER-RECORD",
+      "picture": "X(100)"
+    }
+  ],
+  "file_operations": [],
+  "input_fields": [],
+  "output_fields": [],
+  "paragraphs": [],
+  "program_id": null,
+  "read_only": false,
+  "read_only_evidence": [],
+  "source_file": "CPCI01.cobol.txt",
+  "source_lines": 118,
+  "source_sha256": "7a8e048151f85adf3ac95065faad9e5f266e89a9060395035889291f76cb4c57",
+  "supported_statements": {},
+  "unsupported_constructs": []
+}

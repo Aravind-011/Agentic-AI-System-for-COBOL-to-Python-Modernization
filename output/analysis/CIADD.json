@@ -1,0 +1,777 @@
+{
+  "copybooks": [
+    "CPCI01"
+  ],
+  "divisions_found": [
+    "IDENTIFICATION DIVISION",
+    "ENVIRONMENT DIVISION",
+    "DATA DIVISION",
+    "PROCEDURE DIVISION"
+  ],
+  "divisions_missing": [],
+  "error_handling": [
+    "READ INVALID KEY branch",
+    "file status tracking",
+    "not-found/open-error conditional handling"
+  ],
+  "fields": [
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 40,
+      "name": "CUSTOMER-FILE-RECORD",
+      "parent": null,
+      "picture": "X(434)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 43,
+      "name": "WS-PROGRAM-SWITCHES",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {
+        "CUSTMAST-DUP-KEY": 47,
+        "CUSTMAST-EOF": 46,
+        "CUSTMAST-OK": 45
+      },
+      "conditions": [
+        "CUSTMAST-OK",
+        "CUSTMAST-EOF",
+        "CUSTMAST-DUP-KEY"
+      ],
+      "level": 5,
+      "line_number": 44,
+      "name": "WS-CUSTMAST-STATUS",
+      "parent": "WS-PROGRAM-SWITCHES",
+      "picture": "X(02)"
+    },
+    {
+      "condition_line_numbers": {
+        "VALIDATION-FAILED": 50,
+        "VALIDATION-PASSED": 49
+      },
+      "conditions": [
+        "VALIDATION-PASSED",
+        "VALIDATION-FAILED"
+      ],
+      "level": 5,
+      "line_number": 48,
+      "name": "WS-VALIDATION-FLAG",
+      "parent": "WS-PROGRAM-SWITCHES",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {
+        "DATE-INVALID": 53,
+        "DATE-VALID": 52
+      },
+      "conditions": [
+        "DATE-VALID",
+        "DATE-INVALID"
+      ],
+      "level": 5,
+      "line_number": 51,
+      "name": "WS-DATE-VALID-FLAG",
+      "parent": "WS-PROGRAM-SWITCHES",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 55,
+      "name": "WS-SCREEN-INPUT",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 56,
+      "name": "SCR-LAST-NAME",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(25)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 57,
+      "name": "SCR-FIRST-NAME",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(25)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 58,
+      "name": "SCR-MIDDLE-INITIAL",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 59,
+      "name": "SCR-DATE-OF-BIRTH",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 60,
+      "name": "SCR-TAX-ID",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(12)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 61,
+      "name": "SCR-PHONE-NUMBER",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(15)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 62,
+      "name": "SCR-EMAIL-ADDRESS",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(50)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 63,
+      "name": "SCR-EMPLOYMENT-STATUS",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(20)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 64,
+      "name": "SCR-ANNUAL-INCOME",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "9(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 65,
+      "name": "SCR-NUMBER-DEPENDENTS",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "9(02)"
+    },
+    {
+      "condition_line_numbers": {
+        "CONTACT-EMAIL": 67,
+        "CONTACT-MAIL": 69,
+        "CONTACT-PHONE": 68
+      },
+      "conditions": [
+        "CONTACT-EMAIL",
+        "CONTACT-PHONE",
+        "CONTACT-MAIL"
+      ],
+      "level": 5,
+      "line_number": 66,
+      "name": "SCR-PREFERRED-CONTACT",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 70,
+      "name": "SCR-ADDR1-LINE1",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 71,
+      "name": "SCR-ADDR1-LINE2",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(40)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 72,
+      "name": "SCR-ADDR1-CITY",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(30)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 73,
+      "name": "SCR-ADDR1-STATE",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 74,
+      "name": "SCR-ADDR1-ZIP",
+      "parent": "WS-SCREEN-INPUT",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 76,
+      "name": "WS-CALCULATION-FIELDS",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 77,
+      "name": "WS-AI-WELLBEING-SCORE",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 78,
+      "name": "WS-NEW-CUSTOMER-ID",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 79,
+      "name": "WS-LAST-CUSTOMER-ID",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 80,
+      "name": "WS-ERROR-MESSAGE",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "X(75)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 81,
+      "name": "WS-CURRENT-DATE",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(08)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 82,
+      "name": "WS-DATE-DOB-NUMERIC",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(08)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 83,
+      "name": "WS-DATE-DOB-YYYMMDD",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 84,
+      "name": "WS-DOB-YEAR",
+      "parent": "WS-DATE-DOB-YYYMMDD",
+      "picture": "9(04)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 85,
+      "name": "WS-DOB-MONTH",
+      "parent": "WS-DATE-DOB-YYYMMDD",
+      "picture": "9(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 10,
+      "line_number": 86,
+      "name": "WS-DOB-DAY",
+      "parent": "WS-DATE-DOB-YYYMMDD",
+      "picture": "9(02)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 87,
+      "name": "WS-AGE",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {
+        "IS-VALID-STATE": 89,
+        "NOT-VALID-STATE": 90
+      },
+      "conditions": [
+        "IS-VALID-STATE",
+        "NOT-VALID-STATE"
+      ],
+      "level": 5,
+      "line_number": 88,
+      "name": "WS-VALID-STATE-CODE",
+      "parent": "WS-CALCULATION-FIELDS",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 92,
+      "name": "WS-AI-CONTEXT-PAYLOAD",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 93,
+      "name": "WS-CONTEXT-PROMPT",
+      "parent": "WS-AI-CONTEXT-PAYLOAD",
+      "picture": "X(200)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 94,
+      "name": "WS-CONTEXT-DATA-BLOB",
+      "parent": "WS-AI-CONTEXT-PAYLOAD",
+      "picture": "X(4000)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 95,
+      "name": "WS-AI-RESPONSE-PAYLOAD",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 96,
+      "name": "LS-AI-INSIGHT",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "X(100)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 97,
+      "name": "LS-AI-CONFIDENCE",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 98,
+      "name": "LS-AI-RECOMMENDATION",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "X(200)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 99,
+      "name": "LS-AI-WELLBEING-METRIC",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "9(03)"
+    },
+    {
+      "condition_line_numbers": {
+        "AI-FRAUD-DETECTED": 101,
+        "AI-NO-FRAUD": 102
+      },
+      "conditions": [
+        "AI-FRAUD-DETECTED",
+        "AI-NO-FRAUD"
+      ],
+      "level": 5,
+      "line_number": 100,
+      "name": "LS-AI-FRAUD-ALERT",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "X(01)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 103,
+      "name": "LS-AI-PERSONALIZATION",
+      "parent": "WS-AI-RESPONSE-PAYLOAD",
+      "picture": "X(100)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 1,
+      "line_number": 105,
+      "name": "WS-LOG-ENTRY-DATA",
+      "parent": null,
+      "picture": null
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 106,
+      "name": "WS-LOG-TIMESTAMP",
+      "parent": "WS-LOG-ENTRY-DATA",
+      "picture": "X(20)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 107,
+      "name": "WS-LOG-LEVEL",
+      "parent": "WS-LOG-ENTRY-DATA",
+      "picture": "X(10)"
+    },
+    {
+      "condition_line_numbers": {},
+      "conditions": [],
+      "level": 5,
+      "line_number": 108,
+      "name": "WS-LOG-MESSAGE",
+      "parent": "WS-LOG-ENTRY-DATA",
+      "picture": "X(150)"
+    }
+  ],
+  "file_operations": [
+    {
+      "line_number": 135,
+      "operation": "OPEN",
+      "source_text": "OPEN I-O CUSTOMER-MASTER-FILE.",
+      "statement": "OPEN I-O CUSTOMER-MASTER-FILE."
+    },
+    {
+      "line_number": 328,
+      "operation": "READ",
+      "source_text": "READ CUSTOMER-MASTER-FILE PREVIOUS",
+      "statement": "READ CUSTOMER-MASTER-FILE PREVIOUS"
+    },
+    {
+      "line_number": 412,
+      "operation": "WRITE",
+      "source_text": "WRITE CUSTOMER-FILE-RECORD FROM WS-CUSTOMER-MASTER",
+      "statement": "WRITE CUSTOMER-FILE-RECORD FROM WS-CUSTOMER-MASTER"
+    },
+    {
+      "line_number": 464,
+      "operation": "CLOSE",
+      "source_text": "CLOSE CUSTOMER-MASTER-FILE.",
+      "statement": "CLOSE CUSTOMER-MASTER-FILE."
+    }
+  ],
+  "input_fields": [
+    "SCR-ADDR1-CITY",
+    "SCR-ADDR1-LINE1",
+    "SCR-ADDR1-LINE2",
+    "SCR-ADDR1-STATE",
+    "SCR-ADDR1-ZIP",
+    "SCR-ANNUAL-INCOME",
+    "SCR-DATE-OF-BIRTH",
+    "SCR-EMAIL-ADDRESS",
+    "SCR-EMPLOYMENT-STATUS",
+    "SCR-FIRST-NAME",
+    "SCR-LAST-NAME",
+    "SCR-MIDDLE-INITIAL",
+    "SCR-NUMBER-DEPENDENTS",
+    "SCR-PHONE-NUMBER",
+    "SCR-PREFERRED-CONTACT",
+    "SCR-TAX-ID",
+    "WS-CURRENT-DATE",
+    "WS-LOG-TIMESTAMP"
+  ],
+  "output_fields": [],
+  "paragraphs": [
+    {
+      "line_number": 9,
+      "name": "DATE-COMPILED"
+    },
+    {
+      "line_number": 30,
+      "name": "FILE-CONTROL"
+    },
+    {
+      "line_number": 114,
+      "name": "0000-MAIN-LOGIC"
+    },
+    {
+      "line_number": 127,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 132,
+      "name": "1000-INITIALIZATION"
+    },
+    {
+      "line_number": 140,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 145,
+      "name": "2000-ACCEPT-CUSTOMER-DATA"
+    },
+    {
+      "line_number": 165,
+      "name": "2500-DERIVE-PRELIMINARY-DATA"
+    },
+    {
+      "line_number": 181,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 191,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 195,
+      "name": "3000-VALIDATE-DATA-HOLISTICALLY"
+    },
+    {
+      "line_number": 210,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 212,
+      "name": "3100-VALIDATE-NAME-FIELDS"
+    },
+    {
+      "line_number": 216,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 220,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 224,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 228,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 230,
+      "name": "3200-VALIDATE-IDENTIFIER-FIELDS"
+    },
+    {
+      "line_number": 237,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 241,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 245,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 247,
+      "name": "3300-VALIDATE-CONTACT-FIELDS"
+    },
+    {
+      "line_number": 252,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 259,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 264,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 266,
+      "name": "3400-VALIDATE-FINANCIAL-DEMOGRAPHIC"
+    },
+    {
+      "line_number": 270,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 274,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 279,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 281,
+      "name": "3500-VALIDATE-ADDRESS-FIELDS"
+    },
+    {
+      "line_number": 286,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 290,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 296,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 303,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 307,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 309,
+      "name": "3600-PERFORM-COMPLIANCE-CHECKS"
+    },
+    {
+      "line_number": 316,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 320,
+      "name": "4000-GENERATE-CUSTOMER-ID"
+    },
+    {
+      "line_number": 326,
+      "name": "END-START"
+    },
+    {
+      "line_number": 335,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 341,
+      "name": "5000-INITIATE-COGNITIVE-ASSESSMENT"
+    },
+    {
+      "line_number": 363,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 368,
+      "name": "5500-PROCESS-AI-INSIGHTS"
+    },
+    {
+      "line_number": 381,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 385,
+      "name": "6000-WRITE-NEW-RECORD"
+    },
+    {
+      "line_number": 391,
+      "name": "WS-CUSTOMER-MASTER"
+    },
+    {
+      "line_number": 406,
+      "name": "WS-CUSTOMER-MASTER"
+    },
+    {
+      "line_number": 410,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 419,
+      "name": "END-WRITE"
+    },
+    {
+      "line_number": 430,
+      "name": "END-IF"
+    },
+    {
+      "line_number": 432,
+      "name": "6500-UPDATE-CUSTOMER-METRICS"
+    },
+    {
+      "line_number": 439,
+      "name": "7000-DISPLAY-ERROR-SCREEN"
+    },
+    {
+      "line_number": 463,
+      "name": "9999-TERMINATION"
+    }
+  ],
+  "program_id": "CIADD",
+  "read_only": false,
+  "read_only_evidence": [],
+  "source_file": "CIADD.cobol.txt",
+  "source_lines": 469,
+  "source_sha256": "a284461e46745ce98216369afefa9e64e5c6cd0dcb9cd9cbb9f55a8c2fe2b9c4",
+  "supported_statements": {
+    "IF": 63,
+    "MOVE": 61,
+    "PERFORM": 35,
+    "READ": 2,
+    "WRITE": 7
+  },
+  "unsupported_constructs": [
+    "CALL"
+  ]
+}
