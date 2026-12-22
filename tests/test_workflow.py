@@ -1,7 +1,9 @@
 from pathlib import Path
 import shutil
 
-from workflow.graph import _after_review, _after_testing, build_graph, run_workflow
+from agents.code_reviewer import CodeReviewReport
+from agents.langchain_agents import TestingAgentOutput as AgentTestPlan
+from workflow.graph import _after_review, _after_testing, build_graph, reviewer_node, run_workflow, testing_node as run_testing_node
 
 ROOT = Path(__file__).parents[1]
 
@@ -46,3 +48,28 @@ def test_review_and_testing_routing_stops_after_three_attempts():
     assert _after_review({"review_results": {"status": "REJECTED"}, "retry_count": 3, "max_retries": 3}) == "final"
     assert _after_testing({"test_results": {"status": "FAILED"}, "retry_count": 2, "max_retries": 3}) == "revise"
     assert _after_testing({"test_results": {"status": "FAILED"}, "retry_count": 3, "max_retries": 3}) == "final"
+
+
+def test_online_workflow_nodes_invoke_reviewer_and_testing_agents():
+    class SpyAgent:
+        def __init__(self, result):
+            self.result = result
+            self.calls = 0
+
+        def invoke(self, _payload):
+            self.calls += 1
+            return self.result
+
+    reviewer = SpyAgent(CodeReviewReport(status="APPROVED", specification="customer_account_spec.yaml",
+                                         reviewed_files=[], findings=[], summary="spy review"))
+    state = {"project_root": str(ROOT), "specification_path": str(ROOT / "specs/customer_account_spec.yaml"),
+             "agent_mode": "langchain", "review_results": {}}
+    reviewed = reviewer_node(state, {"code_reviewer": reviewer})
+    assert reviewer.calls == 1
+    assert reviewed["review_results"]["status"] == "APPROVED"
+
+    tester = SpyAgent(AgentTestPlan(test_cases=[]))
+    tested = run_testing_node({**state, "review_results": reviewed["review_results"]},
+                              {"testing_validation": tester})
+    assert tester.calls == 1
+    assert tested["test_results"]["status"] == "PASSED"

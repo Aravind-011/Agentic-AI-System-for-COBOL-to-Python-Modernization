@@ -1,7 +1,6 @@
-"""Readable Python outline generated from COBOL program CIINQ.
+"""Python conversion generated from COBOL program CIINQ.
 
-This file records COBOL structure and metadata in Python form.
-It is intentionally not a complete executable implementation.
+Verified behavior is executable; unresolved source behavior is explicit.
 """
 
 PROGRAM_NAME = 'CIINQ'
@@ -233,12 +232,175 @@ COBOL_FIELDS = {
 # COBOL copybook dependencies.
 COPYBOOKS = ['CPCI01']
 
-def run_program() -> None:
-    """Python outline for COBOL program CIINQ."""
-    # COBOL OPEN at source line 148: OPEN INPUT CUSTOMER-MASTER-FILE.
-    # COBOL READ at source line 236: READ CUSTOMER-MASTER-FILE INTO WS-CUSTOMER-MASTER
-    # COBOL CLOSE at source line 343: CLOSE CUSTOMER-MASTER-FILE
-    # Paragraph details remain available in the analyzer JSON used to create this specification.
-    raise NotImplementedError(
-        'Detailed business behavior must be implemented only after source rules are verified.'
-    )
+from decimal import Decimal
+
+
+class UnsupportedCobolRuleError(RuntimeError):
+    """Raised when CIINQ reaches behavior requiring an external contract."""
+
+
+class CustomerNotFoundError(LookupError):
+    """READ INVALID KEY equivalent; file status remains available to callers."""
+
+    def __init__(self, customer_id, file_status="23"):
+        super().__init__(f"CUSTOMER ID '{customer_id}' NOT FOUND ON MASTER FILE.")
+        self.customer_id = customer_id
+        self.file_status = file_status
+
+
+class CustomerMasterFile:
+    """Indexed-file adapter for the source OPEN INPUT, READ, and CLOSE flow."""
+
+    def __init__(self, records=None, open_status="00"):
+        self.records = dict(records or {})
+        self.open_status = open_status
+        self.file_status = "00"
+        self.opened = False
+        self.closed = False
+
+    def open_input(self):
+        self.file_status = self.open_status
+        self.opened = self.file_status == "00"
+        return self.opened
+
+    def read(self, customer_id):
+        if not self.opened:
+            self.file_status = "35"
+            raise CustomerNotFoundError(customer_id, self.file_status)
+        if customer_id not in self.records:
+            self.file_status = "23"
+            raise CustomerNotFoundError(customer_id, self.file_status)
+        self.file_status = "00"
+        return dict(self.records[customer_id])
+
+    def close(self):
+        self.closed = True
+
+
+def _number(value, default=0):
+    if value is None or value == "":
+        return default
+    return Decimal(str(value))
+
+
+def process_ai_insights(customer_record, account_data):
+    """Convert paragraph 2500 EVALUATE TRUE and verified MOVE branches.
+
+    CIINQ uses RANDOM and SECONDS-FROM-MIDNIGHT to create account display data.
+    The source does not define a reproducible external-data contract, so tests
+    and callers supply those values explicitly through account_data.
+    """
+    risk_score = int(customer_record.get("CM-AI-RISK-SCORE", 0))
+    if risk_score < 30:
+        insight = {
+            "message": "Customer is a highly valued and engaged individual. High potential for long-term loyalty.",
+            "next_best_action": "Proactively offer new premium service features and exclusive benefits.",
+            "churn_probability": 5,
+            "lifetime_value": Decimal("150000.00"),
+            "sentiment_score": 85,
+            "product_recommend": "Advanced Financial Planning Tool",
+            "customer_segment": "Premium",
+            "pref_comm_channel": "EMAIL",
+            "enrollment_date": 20180515,
+        }
+    elif risk_score < 70:
+        insight = {
+            "message": "Customer shows stable engagement. There is opportunity for deeper relationship building.",
+            "next_best_action": "Suggest personalized financial wellness resources and explore additional product needs.",
+            "churn_probability": 25,
+            "lifetime_value": Decimal("75000.00"),
+            "sentiment_score": 40,
+            "product_recommend": "Investment Starter Pack",
+            "customer_segment": "Standard",
+            "pref_comm_channel": "SMS",
+            "enrollment_date": 20200821,
+        }
+    else:
+        insight = {
+            "message": "Customer engagement is low, indicating potential churn risk. Immediate outreach is recommended.",
+            "next_best_action": "Initiate a proactive retention campaign with a personalized support call and special offer.",
+            "churn_probability": 70,
+            "lifetime_value": Decimal("25000.00"),
+            "sentiment_score": -30,
+            "product_recommend": "Customer Loyalty Program Enrollment",
+            "customer_segment": "Emerging",
+            "pref_comm_channel": "PHONE",
+            "enrollment_date": 20220110,
+        }
+    required = {"account_balance", "last_transaction_date", "last_transaction_amount", "total_transactions"}
+    missing = required - set(account_data)
+    if missing:
+        raise UnsupportedCobolRuleError(
+            "CIINQ RANDOM-derived account display data requires supplied fields: " + ", ".join(sorted(missing))
+        )
+    insight.update({
+        "account_balance": _number(account_data["account_balance"]),
+        "last_transaction_date": int(account_data["last_transaction_date"]),
+        "last_transaction_amount": _number(account_data["last_transaction_amount"]),
+        "total_transactions": int(account_data["total_transactions"]),
+        "ai_process_status": "00",
+    })
+    return insight
+
+
+def move_common_display_fields(customer_record, insights):
+    """Convert paragraph 4100 MOVE and EVALUATE display-field logic."""
+    status = customer_record.get("CM-STATUS", "")
+    display_status = {"A": "ACTIVE", "D": "DORMANT", "C": "CLOSED"}.get(status, "UNKNOWN")
+    date_value = str(insights["last_transaction_date"]).zfill(8)
+    enrollment = str(insights["enrollment_date"]).zfill(8)
+    return {
+        "DISP-CUST-ID": customer_record.get("CM-CUSTOMER-ID"),
+        "DISP-CUST-NAME": f"{str(customer_record.get('CM-FIRST-NAME', '')).strip()} {str(customer_record.get('CM-LAST-NAME', '')).strip()}",
+        "DISP-ADDR": customer_record.get("CM-ADDR1-LINE1", ""),
+        "DISP-STATUS": display_status,
+        "DISP-RISK": customer_record.get("CM-AI-RISK-SCORE", 0),
+        "DISP-SEGMENT": insights["customer_segment"],
+        "DISP-PREF-CHANNEL": insights["pref_comm_channel"],
+        "DISP-BALANCE": insights["account_balance"],
+        "DISP-LAST-TX-DATE": f"{date_value[4:6]}/{date_value[6:8]}/{date_value[0:4]}",
+        "DISP-LAST-TX-AMT": insights["last_transaction_amount"],
+        "DISP-TX-COUNT": insights["total_transactions"],
+        "DISP-ENROLL-DATE": f"{enrollment[4:6]}/{enrollment[6:8]}/{enrollment[0:4]}",
+    }
+
+
+def select_menu(choice, display_fields, customer_record, insights):
+    """Convert 4000- DISPLAY menu EVALUATE and return selected output."""
+    choice = str(choice).upper()
+    if choice == "1":
+        return {"action": "BASIC", "display": display_fields}
+    if choice == "2":
+        return {"action": "AI_INSIGHTS", "display": insights}
+    if choice == "3":
+        return {"action": "FULL_PROFILE", "display": {**display_fields, **insights}}
+    if choice == "X":
+        return {"action": "EXIT", "display": {}}
+    return {"action": "INVALID", "display": {}}
+
+
+def inquire_customer(customer_id, master_file, choices=("X",), account_data=None):
+    """Run the verified CIINQ inquiry path without mutation operations."""
+    aborted = False
+    if not master_file.open_input():
+        return {"status": "OPEN_ERROR", "file_status": master_file.file_status, "aborted": True}
+    try:
+        if int(customer_id) == 0:
+            aborted = True
+            return {"status": "ABORTED", "aborted": True}
+        try:
+            customer_record = master_file.read(int(customer_id))
+        except CustomerNotFoundError as error:
+            return {"status": "NOT_FOUND", "file_status": error.file_status, "error": str(error), "aborted": False}
+        if account_data is None:
+            raise UnsupportedCobolRuleError(
+                "CIINQ account display values are produced by COBOL RANDOM expressions; provide account_data."
+            )
+        insights = process_ai_insights(customer_record, account_data)
+        display_fields = move_common_display_fields(customer_record, insights)
+        menu_results = [select_menu(choice, display_fields, customer_record, insights) for choice in choices]
+        return {"status": "FOUND", "file_status": "00", "record": customer_record,
+                "insights": insights, "display": display_fields, "menu_results": menu_results,
+                "aborted": aborted}
+    finally:
+        master_file.close()

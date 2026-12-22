@@ -24,6 +24,7 @@ class ModernizationState(TypedDict, total=False):
     generated_code: list[str]
     review_results: dict[str, Any]
     review_report: dict[str, Any]
+    review_feedback: str
     test_results: dict[str, Any]
     test_report: dict[str, Any]
     validation_status: str

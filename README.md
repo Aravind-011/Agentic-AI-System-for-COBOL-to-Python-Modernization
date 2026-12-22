@@ -1,6 +1,6 @@
 # Customer Account Modernization
 
-This project is a COBOL-to-Python modernization proof of concept. Milestone 1 is a deterministic COBOL analyzer. Milestone 2 generates and validates a fact-grounded YAML specification. Milestone 3 generates one readable Python outline from that specification. The analyzer and original COBOL files are not replaced.
+This project is a COBOL-to-Python modernization proof of concept. Milestone 1 is a deterministic COBOL analyzer. Milestone 2 generates and validates a fact-grounded YAML specification. Milestone 3 converts verified behavior from that specification into readable Python. CIINQ and CIADD have executable conversions for verified behavior; unresolved source behavior remains explicit. The analyzer and original COBOL files are not replaced.
 
 The project generates Python, not Java. There is no Java converter in the current implementation.
 
@@ -77,7 +77,7 @@ Missing business semantics are marked unknown or require clarification. The test
 
 Online LLM calls occur in the specification path (`SpecificationGeneratorAgent.generate`), the LangChain agent factories used by the converter/reviewer/testing nodes, and their typed `AgentBundle.invoke` boundary. If an API key, dependency, model call, or structured response fails, the workflow raises a clear error; it does not silently switch to offline mode.
 
-CIADD is not yet converted. It must be analyzed separately because it may contain verified mutable operations that are not supported by the read-only CIINQ converter.
+CIADD conversion is available for verified rules. Its AI integration contract and nonstandard email-format expression remain explicit clarification requirements, so the generated module requires those inputs rather than guessing them.
 
 ## Beginner-friendly project map
 
@@ -86,7 +86,7 @@ input/                  Original COBOL and copybook files
 agents/
   cobol_analyzer.py     Deterministic COBOL parsing
   spec_generator.py     Pydantic YAML specification generation
-  python_converter.py   One readable Python source outline
+  python_converter.py   Verified Python conversion and traceable outline fallback
   code_reviewer.py      Deterministic and LLM-assisted review
   testing_agent.py      Test planning and real pytest execution
   langchain_agents.py   Simple LangChain tools and create_agent() factories

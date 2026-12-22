@@ -1,11 +1,11 @@
 # Migration Validation Report
 
-Generated: 2026-12-21T19:42:56.946853+00:00
+Generated: 2026-12-22T04:22:21.540506+00:00
 
 ## Python validation
 
 - Status: **PASSED**
-- Command: `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -q tests/test_analyzer.py tests/test_spec_generator.py tests/test_python_converter.py tests/test_code_reviewer.py`
+- Command: `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m pytest -q tests/test_analyzer.py tests/test_spec_generator.py tests/test_python_converter.py tests/test_code_reviewer.py tests/test_ciinq_conversion.py`
 - Return code: `0`
 
 ## Generated test cases

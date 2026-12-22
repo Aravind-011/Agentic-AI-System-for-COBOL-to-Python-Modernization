@@ -64,6 +64,10 @@ def run_python_tests(project_root: str | Path, spec: AgentSpecification) -> Test
     command = [sys.executable, "-m", "pytest", "-q"]
     command.extend(["tests/test_analyzer.py", "tests/test_spec_generator.py",
                     "tests/test_python_converter.py", "tests/test_code_reviewer.py"])
+    if spec.program.program_id == "CIINQ":
+        command.append("tests/test_ciinq_conversion.py")
+    elif spec.program.program_id == "CIADD":
+        command.append("tests/test_ciadd_conversion.py")
     completed = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=120, check=False)
     cobol_available = shutil.which("cobc") is not None
     return TestResults(

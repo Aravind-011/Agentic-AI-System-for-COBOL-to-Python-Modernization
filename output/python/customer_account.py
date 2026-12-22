@@ -1,112 +1,68 @@
-# Generated Python code from COBOL specification
+# customer_account.py
 
-# Program ID: CIINQ
-# Source file: CIINQ.cobol.txt
-# Read-only module as per source comment at line 11.
-# Executable file operations are OPEN, READ, and CLOSE only; no WRITE, REWRITE, or DELETE was detected.
+# This Python script is generated from the COBOL program CIINQ.cobol.txt
+# It is read-only as per the specifications.
 
-# Input Fields
-WS_INQUIRY_ID = None  # PIC 9(10)
-WS_USER_CHOICE = None  # PIC X(01)
+# Constants for COBOL field names and PIC clauses
+WS_INQUIRY_ID = "WS-INQUIRY-ID"  # PIC 9(10)
+WS_USER_CHOICE = "WS-USER-CHOICE"  # PIC X(01)
+AI_DISP_LINE_1 = "AI-DISP-LINE-1"
+AI_DISP_LINE_2 = "AI-DISP-LINE-2"
+AI_DISP_LINE_3 = "AI-DISP-LINE-3"
+AI_DISP_LINE_4 = "AI-DISP-LINE-4"
+AI_DISP_LINE_5 = "AI-DISP-LINE-5"
+DISP_LINE_1 = "DISP-LINE-1"
+DISP_LINE_2 = "DISP-LINE-2"
+DISP_LINE_3 = "DISP-LINE-3"
+DISP_LINE_4 = "DISP-LINE-4"
+DISP_LINE_5 = "DISP-LINE-5"
+DISP_LINE_6 = "DISP-LINE-6"
 
-# Output Fields
-AI_DISP_LINE_1 = None
-AI_DISP_LINE_2 = None
-AI_DISP_LINE_3 = None
-AI_DISP_LINE_4 = None
-AI_DISP_LINE_5 = None
-DISP_LINE_1 = None
-DISP_LINE_2 = None
-DISP_LINE_3 = None
-DISP_LINE_4 = None
-DISP_LINE_5 = None
-DISP_LINE_6 = None
+# File operations
+CUSTOMER_MASTER_FILE = "customer_master_file.txt"
 
-# Data Structures
-CUSTOMER_FILE_RECORD = None  # PIC X(434)
-WS_PROGRAM_SWITCHES = None
-WS_CUSTMAST_STATUS = None  # PIC X(02)
-WS_AI_PROCESS_STATUS = None  # PIC X(02)
-WS_USER_CHOICE = None  # PIC X(01)
-WS_INQUIRY_ABORTED_SW = None  # PIC X(01)
-WS_INPUT_FIELDS = None
-WS_INQUIRY_ID = None  # PIC 9(10)
-WS_ADDITIONAL_CUSTOMER_DATA = None
-WS_ACCOUNT_BALANCE = None  # PIC S9(13)V99
-WS_LAST_TRANSACTION_DATE = None  # PIC 9(08)
-WS_LAST_TRANSACTION_AMT = None  # PIC S9(11)V99
-WS_TOTAL_TRANSACTIONS = None  # PIC 9(05)
-WS_CUSTOMER_SEGMENT = None  # PIC X(20)
-WS_PREF_COMM_CHANNEL = None  # PIC X(10)
-WS_ENROLLMENT_DATE = None  # PIC 9(08)
-WS_AI_INSIGHTS_DATA = None
-WS_AI_PERSONALIZED_MESSAGE = None  # PIC X(120)
-WS_AI_NEXT_BEST_ACTION = None  # PIC X(100)
-WS_AI_CHURN_PROBABILITY = None  # PIC 9(03)
-WS_AI_LIFETIME_VALUE = None  # PIC S9(13)V99
-WS_AI_SENTIMENT_SCORE = None  # PIC S9(03)
-WS_AI_PRODUCT_RECOMMEND = None  # PIC X(80)
-WS_DISPLAY_SCREEN = None
-DISP_LINE_1 = None
-FILLER = None  # PIC X(10)
-DISP_CUST_ID = None  # PIC 9(10)
-FILLER = None  # PIC X(02)
-DISP_CUST_NAME = None  # PIC X(50)
-DISP_LINE_2 = None
-FILLER = None  # PIC X(10)
-DISP_ADDR = None  # PIC X(70)
-DISP_LINE_3 = None
-FILLER = None  # PIC X(10)
-DISP_STATUS = None  # PIC X(10)
-FILLER = None  # PIC X(05)
-DISP_RISK = None  # PIC 999
-DISP_LINE_4 = None
-FILLER = None  # PIC X(10)
-DISP_SEGMENT = None  # PIC X(20)
-FILLER = None  # PIC X(05)
-DISP_PREF_CHANNEL = None  # PIC X(10)
-DISP_LINE_5 = None
-FILLER = None  # PIC X(10)
-DISP_BALANCE = None  # PIC $$,$$$,$$$,$$9
-FILLER = None  # PIC X(05)
-DISP_LAST_TX_DATE = None  # PIC 99/99/9999
-FILLER = None  # PIC X(03)
-DISP_LAST_TX_AMT = None  # PIC $$,$$$,$$9
-DISP_LINE_6 = None
-FILLER = None  # PIC X(10)
-DISP_TX_COUNT = None  # PIC 9(05)
-FILLER = None  # PIC X(05)
-DISP_ENROLL_DATE = None  # PIC 99/99/9999
-WS_AI_DISPLAY_SCREEN = None
-AI_DISP_LINE_1 = None
-FILLER = None  # PIC X(20)
-AI_DISP_CUST_ID = None  # PIC 9(10)
-AI_DISP_LINE_2 = None
-FILLER = None  # PIC X(20)
-AI_DISP_MESSAGE = None  # PIC X(120)
-AI_DISP_LINE_3 = None
-FILLER = None  # PIC X(20)
-AI_DISP_NBA = None  # PIC X(100)
-AI_DISP_LINE_4 = None
-FILLER = None  # PIC X(20)
-AI_DISP_CHURN = None  # PIC 9(03)
-FILLER = None  # PIC X(01)
-FILLER = None  # PIC X(05)
-AI_DISP_LTV = None  # PIC $$,$$$,$$$,$$9
-AI_DISP_LINE_5 = None
-FILLER = None  # PIC X(20)
-AI_DISP_SENTIMENT = None  # PIC Z99
-FILLER = None  # PIC X(05)
-AI_DISP_PRODUCT = None  # PIC X(80)
+# Function to open the customer master file
+def open_customer_master_file():
+    try:
+        file = open(CUSTOMER_MASTER_FILE, 'r')
+        return file
+    except Exception as e:
+        print(f"Error opening file: {e}")
+        return None
 
-# File Operations
-# OPEN INPUT CUSTOMER-MASTER-FILE.
-# READ CUSTOMER-MASTER-FILE INTO WS-CUSTOMER-MASTER
-# CLOSE CUSTOMER-MASTER-FILE
+# Function to read customer master data
+def read_customer_master(file):
+    try:
+        # Simulating reading a record into WS-CUSTOMER-MASTER
+        record = file.readline()  # Read one line as a record
+        if not record:
+            raise EOFError("End of file reached")
+        return record.strip()  # Return the record without newline
+    except EOFError:
+        print("No more records to read.")
+        return None
+    except Exception as e:
+        print(f"Error reading file: {e}")
+        return None
 
-# Conditions and Error Handling
-# READ INVALID KEY branch
-# file status tracking
-# not-found/open-error conditional handling
+# Function to close the customer master file
+def close_customer_master_file(file):
+    try:
+        file.close()
+    except Exception as e:
+        print(f"Error closing file: {e}")
 
-# Placeholder for behavior not verified.
+# Main function to demonstrate file operations
+if __name__ == '__main__':
+    customer_file = open_customer_master_file()
+    if customer_file:
+        while True:
+            customer_data = read_customer_master(customer_file)
+            if customer_data is None:
+                break
+            print(f"Customer Data: {customer_data}")
+        close_customer_master_file(customer_file)
+
+# Error handling for READ INVALID KEY branch
+# This is a placeholder for the actual error handling logic
+# Implementations for file status tracking and not-found/open-error handling are required.

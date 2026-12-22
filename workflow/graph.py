@@ -14,9 +14,7 @@ from agents.cobol_analyzer import analysis_json, analyze_file, load_cobol_source
 from agents.langchain_agents import (
     AnalyzerInput,
     ConverterInput,
-    ReviewerInput,
     SpecificationInput,
-    TestingInput,
     create_all_agents,
 )
 from agents.python_converter import generate_python_code
@@ -98,7 +96,8 @@ def converter_node(state: ModernizationState, agents=None) -> dict:
     spec_path = _specification_path(state, root)
     if _used_langchain(state):
         result = agents["python_converter"].invoke(
-            ConverterInput(specification_path=str(spec_path), output_dir=str(root / "output" / "python")))
+            ConverterInput(specification_path=str(spec_path), output_dir=str(root / "output" / "python"),
+                           review_feedback=state.get("review_feedback", "")))
         destination = root / "output" / "python"
         destination.mkdir(parents=True, exist_ok=True)
         paths = []
@@ -123,40 +122,47 @@ def converter_node(state: ModernizationState, agents=None) -> dict:
 
 
 def reviewer_node(state: ModernizationState, agents=None) -> dict:
-    """Review generated code with both LLM and deterministic checks."""
+    """Review generated code with deterministic checks."""
     root = _root(state)
+    spec_path = _specification_path(state, root)
+    spec = load_specification(spec_path)
+    deterministic_report = review_generated_code(spec, root / "output" / "python")
+    findings = list(deterministic_report.findings)
+    llm_report = None
     if _used_langchain(state):
+        from agents.langchain_agents import ReviewerInput
         llm_report = agents["code_reviewer"].invoke(
-            ReviewerInput(specification_path=str(_specification_path(state, root)),
-                          generated_dir=str(root / "output" / "python"),
-                          analysis_paths=[str(root / "output" / "analysis" / f"{Path(state['input_path']).stem}.json"),
-                                          str(root / "output" / "analysis" / "CPCI01.json")]))
-        deterministic_report = review_generated_code(
-            load_specification(_specification_path(state, root)), root / "output" / "python")
-        combined_findings = [*llm_report.findings, *deterministic_report.findings]
-        status = ("REJECTED" if llm_report.status == "REJECTED" or deterministic_report.status == "REJECTED"
-                  else "APPROVED_WITH_WARNINGS" if combined_findings else "APPROVED")
-        report = llm_report.model_copy(update={
-            "status": status,
-            "findings": combined_findings,
-            "summary": f"LLM review: {llm_report.summary} Deterministic review: {deterministic_report.summary}",
-            "reviewed_files": sorted(set(llm_report.reviewed_files) | set(deterministic_report.reviewed_files)),
-        })
-    else:
-        report = review_generated_code(load_specification(_specification_path(state, root)), root / "output" / "python")
+            ReviewerInput(specification_path=str(spec_path), generated_dir=str(root / "output" / "python"),
+                          analysis_paths=[str(path) for path in (root / "output" / "analysis").glob("*.json")]))
+        findings.extend(llm_report.findings)
+    # A rejection from either reviewer is actionable. Deterministic checks are
+    # still authoritative for syntax, required functions, and traceability.
+    status = "REJECTED" if deterministic_report.status == "REJECTED" or (llm_report and llm_report.status == "REJECTED") else "APPROVED"
+    report = deterministic_report.model_copy(update={
+        "status": status,
+        "findings": findings,
+        "summary": f"Deterministic review: {deterministic_report.summary}" +
+                   (f" LangChain review: {llm_report.summary}" if llm_report else ""),
+    })
     save_review_report(report, root / "output" / "reports" / "code_review_report.json")
     report_data = report.model_dump(mode="json")
     return {"review_results": report_data, "review_report": report_data, "current_stage": "reviewed",
+            "review_feedback": report.summary + " Findings: " + "; ".join(f.message for f in findings),
             "agent_invocations": _invocation_update(state, "code_reviewer") if _used_langchain(state) else {}}
 
 
 def testing_node(state: ModernizationState, agents=None) -> dict:
-    """Run the LLM test-planning step and then execute real pytest tests."""
+    """Run pytest tests for validation."""
     root = _root(state)
+    spec_path = _specification_path(state, root)
+    spec = load_specification(spec_path)
     if _used_langchain(state):
+        from agents.langchain_agents import TestingInput
+        # The LLM proposes/inspects test coverage; deterministic pytest remains
+        # the only source of pass/fail status.
         agents["testing_validation"].invoke(
-            TestingInput(project_root=str(root), specification_path=str(_specification_path(state, root))))
-    results = run_python_tests(root, load_specification(_specification_path(state, root)))
+            TestingInput(project_root=str(root), specification_path=str(spec_path)))
+    results = run_python_tests(root, spec)
     save_test_results(results, root / "output" / "reports" / "test_results.json")
     save_validation_report(results, root / "output" / "reports" / "validation_report.md")
     test_data = results.model_dump(mode="json")
@@ -169,13 +175,13 @@ def final_node(state: ModernizationState) -> dict:
     """Set the final status only when review and tests both pass."""
     review_status = state.get("review_results", {}).get("status", "UNKNOWN")
     test_status = state.get("test_results", {}).get("status", "UNKNOWN")
-    status = "COMPLETED" if review_status in {"APPROVED", "APPROVED_WITH_WARNINGS"} and test_status == "PASSED" else "FAILED"
+    status = "COMPLETED" if review_status == "APPROVED" and test_status == "PASSED" else "FAILED"
     return {"validation_status": status, "final_status": status, "current_stage": "completed"}
 
 
 def _after_review(state: ModernizationState) -> Literal["testing", "revise", "final"]:
     status = state.get("review_results", {}).get("status")
-    if status in {"APPROVED", "APPROVED_WITH_WARNINGS"}:
+    if status == "APPROVED":
         logger.info("review_route status=%s route=testing", status)
         return "testing"
     if state.get("retry_count", 0) < state.get("max_retries", 2):

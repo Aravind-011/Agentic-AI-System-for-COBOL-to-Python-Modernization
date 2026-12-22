@@ -394,6 +394,546 @@ data_structures:
   pic_clause: X(150)
   conditions: []
   source_line: 108
+- source_file: CIADD.cobol.txt
+  name: CUSTOMER-MASTER-RECORD
+  level: 1
+  parent: null
+  pic_clause: null
+  conditions: []
+  source_line: 10
+- source_file: CIADD.cobol.txt
+  name: CM-CUSTOMER-ID
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: 9(10)
+  conditions: []
+  source_line: 11
+- source_file: CIADD.cobol.txt
+  name: CM-PERSONAL-DETAILS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 12
+- source_file: CIADD.cobol.txt
+  name: CM-LAST-NAME
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(25)
+  conditions: []
+  source_line: 13
+- source_file: CIADD.cobol.txt
+  name: CM-FIRST-NAME
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(25)
+  conditions: []
+  source_line: 14
+- source_file: CIADD.cobol.txt
+  name: CM-MIDDLE-INITIAL
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions: []
+  source_line: 15
+- source_file: CIADD.cobol.txt
+  name: CM-DATE-OF-BIRTH
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(10)
+  conditions: []
+  source_line: 16
+- source_file: CIADD.cobol.txt
+  name: CM-GENDER
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-MALE
+  - IS-FEMALE
+  - IS-OTHER-GENDER
+  - IS-UNSPECIFIED
+  source_line: 17
+- source_file: CIADD.cobol.txt
+  name: CM-MARITAL-STATUS
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-SINGLE
+  - IS-MARRIED
+  - IS-DIVORCED
+  - IS-WIDOWED
+  - IS-PARTNERED
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  name: CM-NATIONALITY
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(03)
+  conditions: []
+  source_line: 28
+- source_file: CIADD.cobol.txt
+  name: CM-LANG-PREFERENCE
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(03)
+  conditions: []
+  source_line: 29
+- source_file: CIADD.cobol.txt
+  name: CM-TAX-ID
+  level: 10
+  parent: CM-PERSONAL-DETAILS
+  pic_clause: X(12)
+  conditions: []
+  source_line: 30
+- source_file: CIADD.cobol.txt
+  name: CM-ADDRESS-MAILING
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 31
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-LINE1
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(40)
+  conditions: []
+  source_line: 32
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-LINE2
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(40)
+  conditions: []
+  source_line: 33
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-CITY
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(30)
+  conditions: []
+  source_line: 34
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-STATE
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(02)
+  conditions: []
+  source_line: 35
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-ZIP
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(10)
+  conditions: []
+  source_line: 36
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR1-COUNTRY
+  level: 10
+  parent: CM-ADDRESS-MAILING
+  pic_clause: X(03)
+  conditions: []
+  source_line: 37
+- source_file: CIADD.cobol.txt
+  name: CM-ADDRESS-PHYSICAL
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 38
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-LINE1
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(40)
+  conditions: []
+  source_line: 39
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-LINE2
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(40)
+  conditions: []
+  source_line: 40
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-CITY
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(30)
+  conditions: []
+  source_line: 41
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-STATE
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(02)
+  conditions: []
+  source_line: 42
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-ZIP
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(10)
+  conditions: []
+  source_line: 43
+- source_file: CIADD.cobol.txt
+  name: CM-ADDR2-COUNTRY
+  level: 10
+  parent: CM-ADDRESS-PHYSICAL
+  pic_clause: X(03)
+  conditions: []
+  source_line: 44
+- source_file: CIADD.cobol.txt
+  name: CM-CONTACT-INFO
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 45
+- source_file: CIADD.cobol.txt
+  name: CM-PHONE-HOME
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  source_line: 46
+- source_file: CIADD.cobol.txt
+  name: CM-PHONE-MOBILE
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  source_line: 47
+- source_file: CIADD.cobol.txt
+  name: CM-PHONE-WORK
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(15)
+  conditions: []
+  source_line: 48
+- source_file: CIADD.cobol.txt
+  name: CM-EMAIL-ADDRESS
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(50)
+  conditions: []
+  source_line: 49
+- source_file: CIADD.cobol.txt
+  name: CM-EMAIL-SECONDARY
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(50)
+  conditions: []
+  source_line: 50
+- source_file: CIADD.cobol.txt
+  name: CM-PREF-COMM-METHOD
+  level: 10
+  parent: CM-CONTACT-INFO
+  pic_clause: X(01)
+  conditions:
+  - PREFERS-PHONE
+  - PREFERS-EMAIL
+  - PREFERS-SMS
+  - PREFERS-MAIL
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYMENT-DETAILS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 56
+- source_file: CIADD.cobol.txt
+  name: CM-OCCUPATION
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(50)
+  conditions: []
+  source_line: 57
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYER-NAME
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(50)
+  conditions: []
+  source_line: 58
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYER-ADDR-LINE1
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(40)
+  conditions: []
+  source_line: 59
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYER-ADDR-CITY
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(30)
+  conditions: []
+  source_line: 60
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYER-ADDR-STATE
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(02)
+  conditions: []
+  source_line: 61
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYER-ADDR-ZIP
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(10)
+  conditions: []
+  source_line: 62
+- source_file: CIADD.cobol.txt
+  name: CM-EMPLOYMENT-STATUS
+  level: 10
+  parent: CM-EMPLOYMENT-DETAILS
+  pic_clause: X(01)
+  conditions:
+  - IS-EMPLOYED-FULL
+  - IS-EMPLOYED-PART
+  - IS-RETIRED
+  - IS-STUDENT
+  - IS-UNEMPLOYED
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  name: CM-FINANCIAL-PROFILE
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 69
+- source_file: CIADD.cobol.txt
+  name: CM-ANNUAL-INCOME
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: 9(12)V99
+  conditions: []
+  source_line: 70
+- source_file: CIADD.cobol.txt
+  name: CM-NET-WORTH
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: S9(15)V99
+  conditions: []
+  source_line: 71
+- source_file: CIADD.cobol.txt
+  name: CM-PRIMARY-ACCOUNT-ID
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: 9(10)
+  conditions: []
+  source_line: 72
+- source_file: CIADD.cobol.txt
+  name: CM-TOTAL-BALANCES
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: S9(15)V99
+  conditions: []
+  source_line: 73
+- source_file: CIADD.cobol.txt
+  name: CM-LAST-TRANS-DATE
+  level: 10
+  parent: CM-FINANCIAL-PROFILE
+  pic_clause: X(10)
+  conditions: []
+  source_line: 74
+- source_file: CIADD.cobol.txt
+  name: CM-BANK-RELATIONSHIP
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 75
+- source_file: CIADD.cobol.txt
+  name: CM-OPEN-DATE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(10)
+  conditions: []
+  source_line: 76
+- source_file: CIADD.cobol.txt
+  name: CM-CUSTOMER-TYPE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(01)
+  conditions:
+  - IS-RETAIL
+  - IS-COMMERCIAL
+  - IS-WEALTH
+  - IS-STUDENT-BANKER
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  name: CM-STATUS
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(01)
+  conditions:
+  - IS-ACTIVE
+  - IS-DORMANT
+  - IS-CLOSED
+  - IS-SUSPENDED
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  name: CM-RM-ID
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(08)
+  conditions: []
+  source_line: 87
+- source_file: CIADD.cobol.txt
+  name: CM-OPEN-BRANCH-ID
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(05)
+  conditions: []
+  source_line: 88
+- source_file: CIADD.cobol.txt
+  name: CM-PRODUCT-COUNT
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(03)
+  conditions: []
+  source_line: 89
+- source_file: CIADD.cobol.txt
+  name: CM-LAST-ACTIVITY-DATE
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: X(10)
+  conditions: []
+  source_line: 90
+- source_file: CIADD.cobol.txt
+  name: CM-LOYALTY-POINTS
+  level: 10
+  parent: CM-BANK-RELATIONSHIP
+  pic_clause: 9(09)
+  conditions: []
+  source_line: 91
+- source_file: CIADD.cobol.txt
+  name: CM-AI-INSIGHTS
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 92
+- source_file: CIADD.cobol.txt
+  name: CM-AI-RISK-SCORE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(03)
+  conditions: []
+  source_line: 93
+- source_file: CIADD.cobol.txt
+  name: CM-AI-SERVICE-PREDICTOR
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-HIGH-ASSISTANCE
+  - AI-STANDARD-ASSISTANCE
+  - AI-LOW-ASSISTANCE
+  source_line: 94
+- source_file: CIADD.cobol.txt
+  name: CM-AI-PREF-PRODUCTS
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(100)
+  conditions: []
+  source_line: 98
+- source_file: CIADD.cobol.txt
+  name: CM-AI-COMM-CHANNEL-SCORE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(02)
+  conditions: []
+  source_line: 99
+- source_file: CIADD.cobol.txt
+  name: CM-AI-SENTIMENT-LAST-INT
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-SENTIMENT-POSITIVE
+  - AI-SENTIMENT-NEUTRAL
+  - AI-SENTIMENT-NEGATIVE
+  source_line: 100
+- source_file: CIADD.cobol.txt
+  name: CM-AI-LIFECYCLE-STAGE
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(01)
+  conditions:
+  - AI-STAGE-ENGAGEMENT
+  - AI-STAGE-GROWTH
+  - AI-STAGE-MATURITY
+  - AI-STAGE-TRANSITION
+  source_line: 104
+- source_file: CIADD.cobol.txt
+  name: CM-AI-CHURN-PROBABILITY
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: 9(03)
+  conditions: []
+  source_line: 109
+- source_file: CIADD.cobol.txt
+  name: CM-AI-NEXT-BEST-ACTION
+  level: 10
+  parent: CM-AI-INSIGHTS
+  pic_clause: X(50)
+  conditions: []
+  source_line: 110
+- source_file: CIADD.cobol.txt
+  name: CM-AUDIT-INFO
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: null
+  conditions: []
+  source_line: 111
+- source_file: CIADD.cobol.txt
+  name: CM-CREATED-DATE
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  source_line: 112
+- source_file: CIADD.cobol.txt
+  name: CM-CREATED-BY-USER
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  source_line: 113
+- source_file: CIADD.cobol.txt
+  name: CM-LAST-UPDATED-DATE
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  source_line: 114
+- source_file: CIADD.cobol.txt
+  name: CM-LAST-UPDATED-BY-USER
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: X(10)
+  conditions: []
+  source_line: 115
+- source_file: CIADD.cobol.txt
+  name: CM-RECORD-VERSION
+  level: 10
+  parent: CM-AUDIT-INFO
+  pic_clause: 9(03)
+  conditions: []
+  source_line: 116
+- source_file: CIADD.cobol.txt
+  name: CM-FILLER
+  level: 5
+  parent: CUSTOMER-MASTER-RECORD
+  pic_clause: X(100)
+  conditions: []
+  source_line: 117
 - source_file: CPCI01.cobol.txt
   name: CUSTOMER-MASTER-RECORD
   level: 1
@@ -1049,6 +1589,186 @@ conditions_and_error_handling:
   status: verified_by_analyzer
   evidence: 88-level condition attached to LS-AI-FRAUD-ALERT in analyzer JSON
   source_line: 100
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-MALE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 17
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-FEMALE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 17
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-OTHER-GENDER
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 17
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-UNSPECIFIED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-GENDER in analyzer JSON
+  source_line: 17
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-SINGLE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-MARRIED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-DIVORCED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-WIDOWED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-PARTNERED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-MARITAL-STATUS in analyzer JSON
+  source_line: 22
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: PREFERS-PHONE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: PREFERS-EMAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: PREFERS-SMS
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: PREFERS-MAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-PREF-COMM-METHOD in analyzer JSON
+  source_line: 51
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-EMPLOYED-FULL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-EMPLOYED-PART
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-RETIRED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-STUDENT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-UNEMPLOYED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-EMPLOYMENT-STATUS in analyzer JSON
+  source_line: 63
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-RETAIL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-COMMERCIAL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-WEALTH
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-STUDENT-BANKER
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-CUSTOMER-TYPE in analyzer JSON
+  source_line: 77
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-ACTIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-DORMANT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-CLOSED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: IS-SUSPENDED
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-STATUS in analyzer JSON
+  source_line: 82
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-HIGH-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 94
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-STANDARD-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 94
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-LOW-ASSISTANCE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SERVICE-PREDICTOR in analyzer JSON
+  source_line: 94
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-POSITIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 100
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-NEUTRAL
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 100
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-SENTIMENT-NEGATIVE
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-SENTIMENT-LAST-INT in analyzer JSON
+  source_line: 100
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-STAGE-ENGAGEMENT
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 104
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-STAGE-GROWTH
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 104
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-STAGE-MATURITY
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 104
+- source_file: CIADD.cobol.txt
+  condition_or_pattern: AI-STAGE-TRANSITION
+  status: verified_by_analyzer
+  evidence: 88-level condition attached to CM-AI-LIFECYCLE-STAGE in analyzer JSON
+  source_line: 104
 - source_file: CPCI01.cobol.txt
   condition_or_pattern: IS-MALE
   status: verified_by_analyzer
@@ -1252,6 +1972,58 @@ business_rules:
   source_lines:
   - 412
   requires_clarification: false
+- rule_id: BR-006
+  statement: CIADD validates customer names, age, tax ID, phone, employment, income,
+    dependents, mailing address, state, ZIP, and preferred contact before the creation
+    path.
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: paragraphs 3100-3600'
+  source_lines:
+  - 212
+  - 230
+  - 247
+  - 266
+  - 281
+  - 309
+  requires_clarification: false
+- rule_id: BR-007
+  statement: CIADD derives age from YYYY-MM-DD date parts using INTEGER((current-date
+    - date-of-birth)/10000) and rejects applicants under 18.
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: paragraph 2500 and paragraph 3200'
+  source_lines:
+  - 168
+  - 174
+  - 183
+  - 187
+  - 234
+  requires_clarification: false
+- rule_id: BR-008
+  statement: CIADD generates the next customer ID from the indexed customer master
+    and writes a new record with INVALID KEY handling.
+  classification: verified
+  evidence:
+  - 'CIADD.cobol.txt: paragraphs 4000 and 6000'
+  source_lines:
+  - 320
+  - 328
+  - 336
+  - 412
+  - 413
+  requires_clarification: false
+- rule_id: BR-009
+  statement: The AI integration response contract and the semantics of TEST-DATE-FORMAT/ZEROFILLED
+    are not defined by the supplied source.
+  classification: unknown
+  evidence:
+  - 'CIADD.cobol.txt: CALL at line 348; email expression at lines 254-257'
+  source_lines:
+  - 254
+  - 255
+  - 348
+  requires_clarification: true
 - rule_id: BR-004
   statement: The complete validation and conditional business-rule semantics are not
     fully represented in the analyzer JSON.
@@ -1275,7 +2047,10 @@ python_conversion_requirements:
   preserve_numeric_precision: true
   preserve_read_only_behavior: false
   unsupported_constructs:
+  - AI-INTEGRATION-LAYER CALL
   - CALL
+  - TEST-DATE-FORMAT
+  - ZEROFILLED
   requirements:
   - Preserve field names, PIC metadata, numeric precision, and detected control-flow
     facts.

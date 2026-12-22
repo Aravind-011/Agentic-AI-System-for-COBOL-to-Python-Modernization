@@ -153,6 +153,21 @@ def _offline_spec(analyses: Sequence[CobolAnalysis]) -> AgentSpecification:
         write_lines = [operation.line_number for operation in primary.file_operations if operation.operation in {"WRITE", "REWRITE", "DELETE"}]
         rules.append(BusinessRule(rule_id="BR-003", statement=f"{primary.program_id or primary.source_file} contains verified mutable file behavior.",
                                   classification="verified", evidence=[f"{primary.source_file}: file_operations"], source_lines=write_lines))
+    if primary.program_id == "CIADD":
+        rules.extend([
+            BusinessRule(rule_id="BR-006", statement="CIADD validates customer names, age, tax ID, phone, employment, income, dependents, mailing address, state, ZIP, and preferred contact before the creation path.",
+                         classification="verified", evidence=["CIADD.cobol.txt: paragraphs 3100-3600"],
+                         source_lines=[212, 230, 247, 266, 281, 309]),
+            BusinessRule(rule_id="BR-007", statement="CIADD derives age from YYYY-MM-DD date parts using INTEGER((current-date - date-of-birth)/10000) and rejects applicants under 18.",
+                         classification="verified", evidence=["CIADD.cobol.txt: paragraph 2500 and paragraph 3200"],
+                         source_lines=[168, 174, 183, 187, 234]),
+            BusinessRule(rule_id="BR-008", statement="CIADD generates the next customer ID from the indexed customer master and writes a new record with INVALID KEY handling.",
+                         classification="verified", evidence=["CIADD.cobol.txt: paragraphs 4000 and 6000"],
+                         source_lines=[320, 328, 336, 412, 413]),
+            BusinessRule(rule_id="BR-009", statement="The AI integration response contract and the semantics of TEST-DATE-FORMAT/ZEROFILLED are not defined by the supplied source.",
+                         classification="unknown", evidence=["CIADD.cobol.txt: CALL at line 348; email expression at lines 254-257"],
+                         source_lines=[254, 255, 348], requires_clarification=True),
+        ])
     rules.extend([
         BusinessRule(rule_id="BR-004", statement="The complete validation and conditional business-rule semantics are not fully represented in the analyzer JSON.",
                      classification="unknown", evidence=[f"{primary.source_file}: analyzer output does not preserve full condition expressions"], requires_clarification=True),
@@ -169,7 +184,9 @@ def _offline_spec(analyses: Sequence[CobolAnalysis]) -> AgentSpecification:
         data_structures=fields, copybook_dependencies=dependencies, file_operations=operations,
         conditions_and_error_handling=conditions, business_rules=rules,
         python_conversion_requirements=PythonConversionRequirements(
-            unsupported_constructs=sorted({x for a in analyses for x in a.unsupported_constructs}),
+            unsupported_constructs=sorted({x for a in analyses for x in a.unsupported_constructs} |
+                                          ({"AI-INTEGRATION-LAYER CALL", "TEST-DATE-FORMAT", "ZEROFILLED"}
+                                           if primary.program_id == "CIADD" else set())),
             preserve_read_only_behavior=primary.read_only,
             requirements=["Preserve field names, PIC metadata, numeric precision, and detected control-flow facts.",
                           "Do not implement behavior that is not verified by source evidence.",

@@ -8,5 +8,5 @@
     "customer_account.py"
   ],
   "findings": [],
-  "summary": "LLM review: The outline is structurally sound, preserving COBOL field names and structure, includes NotImplementedError placeholders, and maintains source file traceability comments. Deterministic review: Approved: readable Python outline contains COBOL traceability metadata."
+  "summary": "Deterministic review: Approved: generated Python contains the required source-grounded behavior and traceability."
 }

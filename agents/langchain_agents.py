@@ -45,6 +45,7 @@ class SpecificationInput(BaseModel):
 class ConverterInput(BaseModel):
     specification_path: str
     output_dir: str = "output/python"
+    review_feedback: str = ""
 
 
 class ReviewerInput(BaseModel):
@@ -119,24 +120,44 @@ def review_generated_python(specification_path: str, generated_dir: str = "outpu
 @tool
 def load_review_context(specification_path: str, generated_dir: str = "output/python",
                         analysis_paths: list[str] | None = None) -> str:
-    # The reviewer sees the specification, source facts, and generated files together.
-    """Load specification, analyzer JSON, and generated source for LLM review."""
-    context: dict[str, Any] = {
-        "specification": load_specification(specification_path).model_dump(mode="json"),
-        "generated_files": {path.name: path.read_text(encoding="utf-8") for path in Path(generated_dir).glob("*.py")},
+    """Load specification essentials and generated source for LLM review."""
+    spec = load_specification(specification_path)
+    condensed_spec = {
+        "program_id": spec.program.program_id,
+        "read_only": spec.program.read_only,
+        "file_operations": [f.model_dump(mode="json") for f in spec.file_operations],
+        "business_rules": [r.model_dump(mode="json") for r in spec.business_rules],
+        "conversion_requirements": spec.python_conversion_requirements.model_dump(mode="json"),
     }
-    context["analysis"] = {}
-    for path in analysis_paths or []:
-        analysis_path = Path(path)
-        if analysis_path.is_file():
-            context["analysis"][analysis_path.name] = json.loads(analysis_path.read_text(encoding="utf-8"))
-    return json.dumps(context, indent=2, sort_keys=True)
+    main_file = next((path for path in Path(generated_dir).glob("*.py")
+                      if path.stem.lower() == f"{spec.program.program_id}_converted".lower()), None)
+    generated_content = main_file.read_text(encoding="utf-8") if main_file else ""
+    context: dict[str, Any] = {
+        "specification": condensed_spec,
+        "generated_file": generated_content[:2000],  # Reduced to 2K chars to save tokens
+    }
+    
+    return json.dumps(context, default=str)  # Compact JSON (no indent, no sort)
 
 
 @tool
 def load_testing_context(specification_path: str, generated_dir: str = "output/python") -> str:
     """Load validated requirements and generated source for LLM test planning."""
-    return load_review_context.invoke({"specification_path": specification_path, "generated_dir": generated_dir})
+    spec = load_specification(specification_path)
+    
+    condensed_spec = {
+        "program_id": spec.program.program_id,
+        "read_only": spec.program.read_only,
+        "operations": [f.model_dump(mode="json") for f in spec.file_operations],
+        "testing_requirements": spec.testing_requirements.model_dump(mode="json"),
+    }
+    main_file = next((path for path in Path(generated_dir).glob("*.py")
+                      if path.stem.lower() == f"{spec.program.program_id}_converted".lower()), None)
+    generated_content = main_file.read_text(encoding="utf-8")[:2000] if main_file else ""
+    return json.dumps({
+        "specification": condensed_spec,
+        "generated_file_snippet": generated_content,
+    }, default=str)  # Compact JSON
 
 
 @tool

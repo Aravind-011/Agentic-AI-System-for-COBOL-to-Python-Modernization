@@ -1,4 +1,4 @@
-"""Agent 4: review the generated Python outline."""
+"""Agent 4: review generated Python against the validated specification."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,7 @@ class ReviewFinding(BaseModel):
 
 
 class CodeReviewReport(BaseModel):
-    status: Literal["APPROVED", "APPROVED_WITH_WARNINGS", "REJECTED"]
+    status: Literal["APPROVED", "REJECTED"]
     specification: str
     reviewed_files: list[str]
     findings: list[ReviewFinding] = Field(default_factory=list)
@@ -44,13 +44,8 @@ class CodeReviewerAgent:
             ReviewerInput(specification_path=str(spec_path), generated_dir=str(generated_dir),
                           analysis_paths=analysis_paths or []))
         findings = [*llm_report.findings, *deterministic.findings]
-        # If deterministic check passed, approve even if LLM found outline-expected issues
-        # Outline-expected issues: missing implementations, error handling, validation, etc.
-        if deterministic.status == "APPROVED" or deterministic.status == "APPROVED_WITH_WARNINGS":
-            status = "APPROVED" if not findings else "APPROVED_WITH_WARNINGS"
-        else:
-            status = ("REJECTED" if llm_report.status == "REJECTED" or deterministic.status == "REJECTED"
-                      else "APPROVED_WITH_WARNINGS" if findings else "APPROVED")
+        # Deterministic checks remain authoritative for required converted behavior.
+        status = "REJECTED" if llm_report.status == "REJECTED" or deterministic.status == "REJECTED" else "APPROVED"
         return llm_report.model_copy(update={
             "status": status,
             "findings": findings,
@@ -70,7 +65,7 @@ def _finding(severity: str, category: str, message: str, evidence: list[str], fe
 
 
 def review_generated_code(spec: AgentSpecification, generated_dir: str | Path) -> CodeReviewReport:
-    """Check that one readable, syntactically valid outline was generated."""
+    """Check syntax, traceability, and the expected conversion level."""
     directory = Path(generated_dir)
     files = _read_generated_files(directory)
     findings: list[ReviewFinding] = []
@@ -85,17 +80,39 @@ def review_generated_code(spec: AgentSpecification, generated_dir: str | Path) -
             findings.append(_finding("Critical", "syntax", f"Generated file does not parse: {name}: {exc}", [],
                                      "Fix the converter output syntax."))
     source = files.get(expected_name, "")
-    for token, label in (("PROGRAM_NAME", "program name"), ("COBOL_FIELDS", "COBOL field metadata"),
-                         ("COBOL_SOURCE_FILE", "source file traceability"), ("NotImplementedError", "unresolved behavior placeholder")):
+    required = [("PROGRAM_NAME", "program name"), ("COBOL_FIELDS", "COBOL field metadata"),
+                ("COBOL_SOURCE_FILE", "source file traceability")]
+    if spec.program.program_id == "CIADD":
+        required.extend([
+            ("def validate_customer", "verified validation behavior"),
+            ("def generate_customer_id", "customer-ID generation behavior"),
+            ("def create_customer", "customer creation behavior"),
+            ("DuplicateCustomerIdError", "WRITE INVALID KEY handling"),
+            ("UnsupportedCobolRuleError", "explicit unsupported-rule handling"),
+        ])
+    elif spec.program.program_id == "CIINQ":
+        required.extend([
+            ("def inquire_customer", "keyed inquiry behavior"),
+            ("def process_ai_insights", "EVALUATE AI insight behavior"),
+            ("def select_menu", "menu EVALUATE behavior"),
+            ("CustomerNotFoundError", "READ INVALID KEY handling"),
+            ("UnsupportedCobolRuleError", "explicit unresolved-rule handling"),
+        ])
+    else:
+        required.append(("NotImplementedError", "unresolved behavior placeholder"))
+    for token, label in required:
         if token not in source:
-            findings.append(_finding("High", "traceability", f"Generated outline lacks {label}", [],
+            findings.append(_finding("High", "traceability", f"Generated output lacks {label}", [],
                                      f"Include {label} in the generated Python file."))
+    if spec.program.program_id in {"CIINQ", "CIADD"} and "NotImplementedError" in source:
+        findings.append(_finding("High", "implementation", "Generated program still contains NotImplementedError",
+                                 [f"{spec.program.source_file}: verified conversion requested"],
+                                 "Implement the verified behavior or mark the rule unresolved explicitly."))
     critical = any(f.severity == "Critical" for f in findings)
     high = any(f.severity == "High" for f in findings)
-    status = "REJECTED" if critical or high else ("APPROVED_WITH_WARNINGS" if findings else "APPROVED")
-    summary = ("Rejected: generated outline has critical or high-severity findings." if status == "REJECTED" else
-               "Approved with warnings." if status == "APPROVED_WITH_WARNINGS" else
-               "Approved: readable Python outline contains COBOL traceability metadata.")
+    status = "REJECTED" if critical or high else "APPROVED"
+    summary = ("Rejected: generated output has critical or high-severity findings." if status == "REJECTED" else
+               "Approved: generated Python contains the required source-grounded behavior and traceability.")
     return CodeReviewReport(status=status, specification="customer_account_spec.yaml", reviewed_files=sorted(files),
                             findings=findings, summary=summary)
 

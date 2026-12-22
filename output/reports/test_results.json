@@ -8,10 +8,11 @@
     "tests/test_analyzer.py",
     "tests/test_spec_generator.py",
     "tests/test_python_converter.py",
-    "tests/test_code_reviewer.py"
+    "tests/test_code_reviewer.py",
+    "tests/test_ciinq_conversion.py"
   ],
   "return_code": 0,
-  "stdout": ".................                                                        [100%]\n17 passed in 0.34s\n",
+  "stdout": "......................                                                   [100%]\n22 passed in 0.76s\n",
   "stderr": "",
   "test_cases": [
     {

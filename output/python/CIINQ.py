@@ -1,75 +1,60 @@
 # CIINQ.py
-# Converted from COBOL to Python
-# Source file: CIINQ.cobol.txt
-# Total source lines: 346
+# Generated from COBOL specification
 
-# Read-only module evidence:
-# CIINQ source comment at line 11 states the module is read-only.
-# Executable file operations are OPEN, READ, and CLOSE only; no WRITE, REWRITE, or DELETE was detected.
-
-# Input fields
-WS_INQUIRY_ID = None  # PIC 9(10)
-WS_USER_CHOICE = None  # PIC X(01)
-
-# Output fields
-AI_DISP_LINE_1 = None
-AI_DISP_LINE_2 = None
-AI_DISP_LINE_3 = None
-AI_DISP_LINE_4 = None
-AI_DISP_LINE_5 = None
-DISP_LINE_1 = None
-DISP_LINE_2 = None
-DISP_LINE_3 = None
-DISP_LINE_4 = None
-DISP_LINE_5 = None
-DISP_LINE_6 = None
-
-# Data structures
-CUSTOMER_FILE_RECORD = None  # PIC X(434)
-WS_PROGRAM_SWITCHES = None
-WS_CUSTMAST_STATUS = None  # PIC X(02)
-WS_AI_PROCESS_STATUS = None  # PIC X(02)
-WS_USER_CHOICE = None  # PIC X(01)
-WS_INQUIRY_ABORTED_SW = None  # PIC X(01)
-WS_INPUT_FIELDS = None
-WS_ACCOUNT_BALANCE = None  # PIC S9(13)V99
-WS_LAST_TRANSACTION_DATE = None  # PIC 9(08)
-WS_LAST_TRANSACTION_AMT = None  # PIC S9(11)V99
-WS_TOTAL_TRANSACTIONS = None  # PIC 9(05)
-WS_CUSTOMER_SEGMENT = None  # PIC X(20)
-WS_PREF_COMM_CHANNEL = None  # PIC X(10)
-WS_ENROLLMENT_DATE = None  # PIC 9(08)
-
-# AI Insights Data
-WS_AI_INSIGHTS_DATA = None
-WS_AI_PERSONALIZED_MESSAGE = None  # PIC X(120)
-WS_AI_NEXT_BEST_ACTION = None  # PIC X(100)
-WS_AI_CHURN_PROBABILITY = None  # PIC 9(03)
-WS_AI_LIFETIME_VALUE = None  # PIC S9(13)V99
-WS_AI_SENTIMENT_SCORE = None  # PIC S9(03)
-WS_AI_PRODUCT_RECOMMEND = None  # PIC X(80)
-
-# Display Screen
-WS_DISPLAY_SCREEN = None
-DISP_LINE_1 = None
-DISP_LINE_2 = None
-DISP_LINE_3 = None
-DISP_LINE_4 = None
-DISP_LINE_5 = None
-DISP_LINE_6 = None
+# Constants for COBOL field names and PIC clauses
+WS_INQUIRY_ID = "WS-INQUIRY-ID"  # PIC 9(10)
+WS_USER_CHOICE = "WS-USER-CHOICE"  # PIC X(01)
+AI_DISP_LINE_1 = "AI-DISP-LINE-1"
+AI_DISP_LINE_2 = "AI-DISP-LINE-2"
+AI_DISP_LINE_3 = "AI-DISP-LINE-3"
+AI_DISP_LINE_4 = "AI-DISP-LINE-4"
+AI_DISP_LINE_5 = "AI-DISP-LINE-5"
+DISP_LINE_1 = "DISP-LINE-1"
+DISP_LINE_2 = "DISP-LINE-2"
+DISP_LINE_3 = "DISP-LINE-3"
+DISP_LINE_4 = "DISP-LINE-4"
+DISP_LINE_5 = "DISP-LINE-5"
+DISP_LINE_6 = "DISP-LINE-6"
 
 # File operations
-CUSTOMER_MASTER_FILE = None
+CUSTOMER_MASTER_FILE = "CUSTOMER-MASTER-FILE"
 
-# File operations
-# OPEN INPUT CUSTOMER-MASTER-FILE.
-# READ CUSTOMER-MASTER-FILE INTO WS-CUSTOMER-MASTER
-# CLOSE CUSTOMER-MASTER-FILE
+# Read-only behavior
+# The module is read-only. Only OPEN, READ, and CLOSE operations are allowed.
 
-# Conditions and error handling
-# READ INVALID KEY branch
-# file status tracking
-# not-found/open-error conditional handling
+# Function to open the customer master file
+def open_customer_master_file():
+    try:
+        # Simulating file open operation
+        print(f"Opening {CUSTOMER_MASTER_FILE} for input...")
+        # Actual file opening logic would go here
+    except Exception as e:
+        print(f"Error opening file: {e}")
 
-# Placeholder for behavior that is not verified
-# TODO: Implement the logic for handling file operations and data processing.
+# Function to read from the customer master file
+def read_customer_master_file():
+    try:
+        # Simulating read operation
+        print(f"Reading from {CUSTOMER_MASTER_FILE}...")
+        # Actual read logic would go here
+        # Simulate a condition where the record is not found
+        raise ValueError("READ INVALID KEY")  # Simulating an invalid key error
+    except ValueError as ve:
+        print(f"Error: {ve}")  # Handle read invalid key
+    except Exception as e:
+        print(f"Error reading file: {e}")
+
+# Function to close the customer master file
+def close_customer_master_file():
+    try:
+        # Simulating file close operation
+        print(f"Closing {CUSTOMER_MASTER_FILE}...")
+        # Actual file closing logic would go here
+    except Exception as e:
+        print(f"Error closing file: {e}")
+
+# Main execution flow
+if __name__ == '__main__':
+    open_customer_master_file()
+    read_customer_master_file()
+    close_customer_master_file()
