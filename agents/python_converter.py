@@ -277,7 +277,6 @@ class CustomerInput:
     """Values accepted by paragraph 2000-ACCEPT-CUSTOMER-DATA."""
 
     def __init__(self, **values):
-        # Keep the original COBOL names as the public input keys.
         self.values = dict(values)
 
     def get(self, name, default=""):
@@ -306,7 +305,6 @@ class CustomerMasterFile:
 
     def last_customer_id(self):
         if not self.records:
-            # Exact CIADD fallback in 4000-GENERATE-CUSTOMER-ID.
             self.file_status = "23"
             return 9999999999
         self.file_status = "00"
@@ -333,18 +331,12 @@ def _numeric(value):
 
 
 def _set_error(state, message):
-    # COBOL moves each error into one WS-ERROR-MESSAGE field; the last failing
-    # paragraph therefore becomes the displayed message.
     state["error_message"] = message
     state["validation_passed"] = False
 
 
 def _derive_age(input_data, current_date):
     date_text = _text(input_data.get("SCR-DATE-OF-BIRTH"))
-    # CIADD displays YYYY-MM-DD and then slices out the three numeric parts.
-    # Its simultaneous `NOT NUMERIC` check is contradictory because COBOL treats
-    # the two hyphens as nonnumeric.  We follow the explicit format/slicing
-    # behavior and leave this contradiction documented for source review.
     if (len(date_text) != 10 or date_text[4:5] != "-" or
             date_text[7:8] != "-" or
             not (date_text[0:4] + date_text[5:7] + date_text[8:10]).isdigit()):
@@ -353,7 +345,6 @@ def _derive_age(input_data, current_date):
     if month < 1 or month > 12 or day < 1 or day > 31:
         return 0, False
     dob_numeric = int(f"{year:04d}{month:02d}{day:02d}")
-    # This follows COMPUTE WS-AGE = INTEGER((current-date - dob)/10000).
     age = int((int(current_date) - dob_numeric) / 10000)
     return age, True
 
@@ -391,9 +382,6 @@ def _validate_contact_fields(input_data, state, email_validator):
     if not email or len(email) < 5:
         _set_error(state, "ERROR: INVALID EMAIL ADDRESS FORMAT.")
     elif email_validator is None:
-        # The source calls TEST-DATE-FORMAT and ZEROFILLED.  Their semantics are
-        # absent, so a caller must provide the policy instead of this converter
-        # guessing a regular expression.
         raise UnsupportedCobolRuleError(
             "CIADD email validation uses TEST-DATE-FORMAT/ZEROFILLED at source lines 254-257; provide email_validator."
         )
@@ -523,7 +511,6 @@ def generate_python_code(spec_path: str | Path, output_dir: str | Path = "output
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
 
-    # Remove only the old generated application files from this converter.
     old_files = {"__init__.py", "customer_models.py", "customer_repository.py", "customer_inquiry_service.py"}
     for old_file in old_files:
         path = destination / old_file

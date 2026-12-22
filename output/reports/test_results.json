@@ -12,7 +12,7 @@
     "tests/test_ciinq_conversion.py"
   ],
   "return_code": 0,
-  "stdout": "......................                                                   [100%]\n22 passed in 0.76s\n",
+  "stdout": "......................                                                   [100%]\n22 passed in 0.55s\n",
   "stderr": "",
   "test_cases": [
     {

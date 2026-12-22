@@ -135,8 +135,6 @@ def reviewer_node(state: ModernizationState, agents=None) -> dict:
             ReviewerInput(specification_path=str(spec_path), generated_dir=str(root / "output" / "python"),
                           analysis_paths=[str(path) for path in (root / "output" / "analysis").glob("*.json")]))
         findings.extend(llm_report.findings)
-    # A rejection from either reviewer is actionable. Deterministic checks are
-    # still authoritative for syntax, required functions, and traceability.
     status = "REJECTED" if deterministic_report.status == "REJECTED" or (llm_report and llm_report.status == "REJECTED") else "APPROVED"
     report = deterministic_report.model_copy(update={
         "status": status,
@@ -158,8 +156,6 @@ def testing_node(state: ModernizationState, agents=None) -> dict:
     spec = load_specification(spec_path)
     if _used_langchain(state):
         from agents.langchain_agents import TestingInput
-        # The LLM proposes/inspects test coverage; deterministic pytest remains
-        # the only source of pass/fail status.
         agents["testing_validation"].invoke(
             TestingInput(project_root=str(root), specification_path=str(spec_path)))
     results = run_python_tests(root, spec)
@@ -215,14 +211,11 @@ def build_graph(checkpointer=None, agent_mode: str = "offline", agents=None):
     graph.add_node("reviewer", lambda state: reviewer_node(state, agents))
     graph.add_node("testing", lambda state: testing_node(state, agents))
     graph.add_node("final", final_node)
-    # Normal pipeline order.
     graph.set_entry_point("analyzer")
     graph.add_edge("analyzer", "specification")
     graph.add_edge("specification", "converter")
     graph.add_edge("converter", "reviewer")
-    # A failed review goes back to conversion until the retry limit is reached.
     graph.add_conditional_edges("reviewer", _after_review, {"testing": "testing", "revise": "converter", "final": "final"})
-    # Failed tests use the same repair path; a failed final result is never marked successful.
     graph.add_conditional_edges("testing", _after_testing, {"revise": "converter", "final": "final"})
     graph.add_edge("final", END)
     return graph.compile(checkpointer=checkpointer or MemorySaver())

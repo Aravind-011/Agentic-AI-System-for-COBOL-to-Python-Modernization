@@ -95,17 +95,14 @@ def save_validation_report(results: TestResults, path: str | Path = "output/repo
 
 Generated: {datetime.now(timezone.utc).isoformat()}
 
-## Python validation
 
 - Status: **{results.status}**
 - Command: `{' '.join(results.command)}`
 - Return code: `{results.return_code}`
 
-## Generated test cases
 
 {cases}
 
-## COBOL differential validation
 
 - Runtime available: **{results.cobol_runtime_available}**
 - Status: **{results.differential_validation}**

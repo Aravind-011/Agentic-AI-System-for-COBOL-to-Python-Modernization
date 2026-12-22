@@ -8,5 +8,5 @@
     "customer_account.py"
   ],
   "findings": [],
-  "summary": "Deterministic review: Approved: generated Python contains the required source-grounded behavior and traceability."
+  "summary": "Deterministic review: Approved: generated Python contains the required source-grounded behavior and traceability. LangChain review: spy review"
 }

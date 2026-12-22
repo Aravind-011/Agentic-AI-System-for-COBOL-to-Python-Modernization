@@ -44,7 +44,6 @@ class CodeReviewerAgent:
             ReviewerInput(specification_path=str(spec_path), generated_dir=str(generated_dir),
                           analysis_paths=analysis_paths or []))
         findings = [*llm_report.findings, *deterministic.findings]
-        # Deterministic checks remain authoritative for required converted behavior.
         status = "REJECTED" if llm_report.status == "REJECTED" or deterministic.status == "REJECTED" else "APPROVED"
         return llm_report.model_copy(update={
             "status": status,

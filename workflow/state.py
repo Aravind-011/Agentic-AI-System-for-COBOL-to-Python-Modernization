@@ -5,7 +5,6 @@ from typing import Any, TypedDict
 
 
 class ModernizationState(TypedDict, total=False):
-    # These values are passed from one LangGraph node to the next.
     thread_id: str
     project_root: str
     input_file: str

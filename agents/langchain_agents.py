@@ -78,14 +78,12 @@ class TestingAgentOutput(BaseModel):
 
 @tool
 def analyze_cobol_source(source_path: str) -> str:
-    # The LLM calls this tool instead of guessing COBOL structure.
     """Parse one COBOL source file deterministically and return validated JSON facts."""
     return analysis_json(analyze_file(source_path))
 
 
 @tool
 def load_analyzer_results(analysis_paths: list[str]) -> str:
-    # Specifications are based on saved analyzer JSON files.
     """Load deterministic analyzer JSON files without adding inferred facts."""
     reports = {}
     for path in analysis_paths:
@@ -105,7 +103,6 @@ def generate_verified_python(specification_path: str, output_dir: str = "output/
 
 @tool
 def load_validated_specification(specification_path: str) -> str:
-    # The converter receives validated data, not an arbitrary YAML document.
     """Load and validate the YAML specification for the online converter."""
     return load_specification(specification_path).model_dump_json(indent=2)
 
@@ -134,17 +131,17 @@ def load_review_context(specification_path: str, generated_dir: str = "output/py
     generated_content = main_file.read_text(encoding="utf-8") if main_file else ""
     context: dict[str, Any] = {
         "specification": condensed_spec,
-        "generated_file": generated_content[:2000],  # Reduced to 2K chars to save tokens
+        "generated_file": generated_content[:2000],
     }
-    
-    return json.dumps(context, default=str)  # Compact JSON (no indent, no sort)
+
+    return json.dumps(context, default=str)
 
 
 @tool
 def load_testing_context(specification_path: str, generated_dir: str = "output/python") -> str:
     """Load validated requirements and generated source for LLM test planning."""
     spec = load_specification(specification_path)
-    
+
     condensed_spec = {
         "program_id": spec.program.program_id,
         "read_only": spec.program.read_only,
@@ -157,7 +154,7 @@ def load_testing_context(specification_path: str, generated_dir: str = "output/p
     return json.dumps({
         "specification": condensed_spec,
         "generated_file_snippet": generated_content,
-    }, default=str)  # Compact JSON
+    }, default=str)
 
 
 @tool

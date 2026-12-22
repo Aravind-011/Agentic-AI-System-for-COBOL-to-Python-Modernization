@@ -21,12 +21,10 @@ def main() -> int:
                         help="Use deterministic local nodes or the five real LangChain agents (auto-detects API key)")
     parser.add_argument("--offline", action="store_true", help="Explicitly select deterministic offline mode")
     args = parser.parse_args()
-    
-    # Auto-detect agent mode: use langchain if API key is set, unless --offline is specified
+
     if args.offline:
         args.agent_mode = "offline"
     elif args.agent_mode is None:
-        # Auto-detect: use langchain if OPENAI_API_KEY is set, otherwise offline
         args.agent_mode = "langchain" if os.getenv("OPENAI_API_KEY") else "offline"
     configure_logging(args.verbose)
     root = Path.cwd().resolve()
@@ -39,7 +37,6 @@ def main() -> int:
                "max_retries": args.max_retries, "current_stage": "started"}
     graph = build_graph(agent_mode=args.agent_mode)
     final_state = None
-    # stream() lets the learner see each node as it finishes.
     for update in graph.stream(initial, config={"configurable": {"thread_id": args.thread_id}}, stream_mode="updates"):
         for node, state in update.items():
             final_state = state

@@ -150,40 +150,36 @@ def analyze_cobol(source: str, source_file: str = "<memory>") -> CobolAnalysis:
 def analyze_file(path: str | Path) -> CobolAnalysis:
     source_path = Path(path)
     analysis = analyze_cobol(load_cobol_source(source_path), source_path.name)
-    
-    # Load copybook fields if copybooks are referenced
+
     for copybook_name in analysis.copybooks:
         copybook_path = _find_copybook(source_path, copybook_name)
         if copybook_path and copybook_path.is_file():
             try:
                 copybook_analysis = analyze_cobol(load_cobol_source(copybook_path), copybook_path.name)
-                # Merge copybook fields into main analysis
                 analysis.fields.extend(copybook_analysis.fields)
             except Exception:
-                # Silently skip copybooks that can't be analyzed
                 pass
-    
+
     return analysis
 
 
 def _find_copybook(source_path: Path, copybook_name: str) -> Path | None:
     """Try to locate a copybook file near the source file."""
     source_dir = source_path.parent
-    
-    # Try different naming patterns
+
     patterns = [
         source_dir / f"{copybook_name}.cobol.txt",
         source_dir / f"{copybook_name}.cob",
         source_dir / f"{copybook_name}.txt",
         source_dir / f"{copybook_name}.COB",
-        source_dir.parent / "input" / f"{copybook_name}.cobol.txt",  # Try input dir one level up
-        Path("input") / f"{copybook_name}.cobol.txt",  # Try relative input dir
+        source_dir.parent / "input" / f"{copybook_name}.cobol.txt",
+        Path("input") / f"{copybook_name}.cobol.txt",
     ]
-    
+
     for pattern in patterns:
         if pattern.is_file():
             return pattern
-    
+
     return None
 
 
